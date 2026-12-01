@@ -15,5 +15,5 @@ Checks in `npm run verify`: the name of each check that enforces it.
 | Its decision record | The record in `decisions/` of what was decided, why, and what it now misses |
 | Its review date | When the owner next asks whether the rule is still right |
 | Where it runs | On whose machine and in which pipeline, under which command |
-| The evidence it produces | What the check prints when it fails |
+| What evidence it produces | What the check prints when it fails |
 | Its cost | How long it takes, on a stated run |

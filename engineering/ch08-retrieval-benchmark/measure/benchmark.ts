@@ -1,6 +1,6 @@
 // The retrieval benchmark. Each question is put to lexical search over the
 // files in codebase/, twice: as it is worded, and with the glossary's code
-// terms added for any business term the question uses. A question succeeds
+// terms added for any business term in the question. A question succeeds
 // when one of its verified sources is among the results a person would
 // inspect, a number fixed in questions.json before anything is run.
 import { readdirSync, readFileSync, statSync } from 'node:fs';

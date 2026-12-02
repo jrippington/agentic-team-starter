@@ -1,6 +1,6 @@
 # A retrieval benchmark
 
-A small question set, each question with its verified source, put to lexical search over a small codebase, and scored by type of question, with and without a glossary entry. Lexical search finds text by matching terms, as `grep` does; this one weights a term by how few files it appears in, as search engines do. It cannot match a word that neither the question nor the code uses.
+A small question set, each question with its verified source, put to lexical search over a small codebase, and scored by type of question, with and without a glossary entry. Lexical search finds text by matching terms, as `grep` does; this one weights a term by how few files it appears in, as search engines do. It cannot match a word used by neither the question nor the code.
 
 ## What is here
 

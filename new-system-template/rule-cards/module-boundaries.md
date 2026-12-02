@@ -4,8 +4,8 @@ Checks in `npm run verify`: `module-boundaries`.
 
 | Field | |
 |---|---|
-| What the rule says | No file imports another module's internals: a module is used only through its `index.ts`. Each module may use only the modules `checks/module-map.json` lists for it; a folder under `src/` that is not in the map may import nothing in `src/`; every module may use `src/lib/`, which uses no module. There are no cycles. |
-| Why | A module can be changed inside without reading the others only while nothing reaches past its published interface, and while modules depend only on the modules someone decided they may. |
+| What the rule says | No file imports another module's internals: a module is used only through its `index.ts`. Each module may use only the modules listed for it in `checks/module-map.json`; a folder under `src/` that is not in the map may import nothing in `src/`; every module may use `src/lib/`, which uses no module. There are no cycles. |
+| Why | A module can be changed inside without reading the others only while nothing reaches past its published interface, and while modules depend only on the modules approved for them. |
 | Who owns it | The architecture owner, who keeps the module map, with a named deputy |
 | Its rung | Governed: checked on every change, with its files on the list of protected paths |
 | How it is checked | dependency-cruiser runs `checks/dependency-rules.cjs`, which is built from `checks/module-map.json`, over `src/`, ignoring the violations listed in `checks/existing-violations.json`, which may only shrink |

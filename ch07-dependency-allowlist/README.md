@@ -1,6 +1,6 @@
 # Dependency allowlist
 
-A small package, with an allowlist of the packages it may install and the reason for each. A short program checks every package named in `package.json`, and every package in `package-lock.json`, against the list. The rule: only allowlisted dependencies.
+A small package, with an allowlist of its permitted packages and the reason for each. A short program checks every package named in `package.json`, and every package in `package-lock.json`, against the list. The rule: only allowlisted dependencies.
 
 ## What is here
 
@@ -67,7 +67,7 @@ Undo the change with `npm uninstall date-fns`. That puts `package.json` and `pac
 - Whether an allowed package is safe. The allowlist approves names, not what a new version of an approved package does. The lockfile pins each version and its integrity hash, which is one reason any change to the lockfile deserves review.
 - Code that arrives without a package: copied into the source, fetched by a script, or run with `npx` without being installed.
 - Whether a reason is a good one. The check requires a reason; only a reviewer can judge it. A dependency policy is not a security review.
-- A change to the allowlist itself. Adding a package and its allowlist entry in one change passes the check, so that is the change a reviewer should look for.
+- A change to the allowlist itself. Adding a package and its allowlist entry in one change passes the check, so a reviewer should look for that change.
 
 ## In the book
 

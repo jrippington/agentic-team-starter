@@ -1,6 +1,6 @@
 # Secret scan
 
-A payment handler that logs, and a secret scan over the code and over the log that the handler's test writes. The rule: no secret in code or logs. The scan is secretlint, with its recommended rules and one pattern rule for the payment provider's credential, which in this exercise is `prov_live_` followed by 24 letters or digits.
+A payment handler that logs, and a secret scan over the code and over the log written by the handler's test. The rule: no secret in code or logs. The scan is secretlint, with its recommended rules and one pattern rule for the payment provider's credential, which in this exercise is `prov_live_` followed by 24 letters or digits.
 
 ## What is here
 
@@ -12,7 +12,7 @@ A payment handler that logs, and a secret scan over the code and over the log th
 | `.secretlintrc.json` | The scan's rules |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
 
-`npm test` runs the test, then the scan over `src/`, `test/`, and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files that Git ignores, and the repository ignores `logs/`.
+`npm test` runs the test, then the scan over `src/`, `test/`, and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files ignored by Git, and the repository ignores `logs/`.
 
 ## What you need
 
@@ -51,7 +51,7 @@ While chasing a problem with the provider, someone logs the whole request.
 
 ## What the check prints
 
-The test still passes. The scan then reports the credential in the log the test wrote, and `npm test` exits with status 1:
+The test still passes. The scan then reports the credential in the test's log, and `npm test` exits with status 1:
 
 ```text
 <repository>/ch07-secret-scan/logs/capture-payment.log
@@ -74,8 +74,8 @@ Undo the change with `git restore src/capture-payment.ts`, then run `npm test` a
 
 ## What the check does not catch
 
-- A secret in a form no rule describes: a credential in another format, one split across two log fields or encoded, or a password someone chose.
-- A log the tests do not write. The scan sees the logs of the paths the tests run. Any debugging line on another path leaks in production and nowhere here.
+- A secret in a form not described by any rule: a credential in another format, one split across two log fields or encoded, or a password chosen by a person.
+- A log not written by the tests. The scan sees the logs of the paths exercised by the tests. Any debugging line on another path leaks in production and nowhere here.
 - Intent. The scan finds strings that look like secrets; it does not know what the code means to do with them. That needs a security review by a named person.
 - Where a secret has already gone. A scan does not take back a log line that has been shipped. Any credential that has reached a real log has to be revoked and replaced.
 

@@ -8,7 +8,7 @@ A small pricing sample with an interface that has one implementation and a facto
 |---|---|
 | `src/pricing.ts` | `PricingStrategy`, an interface; `StandardPricingStrategy`, its only implementation; and `createPricingStrategy`, a factory with one product, motor insurance |
 | `src/quote.ts` | `priceQuote`, which asks the factory for a strategy and prices the quote with it |
-| `test/quote.test.ts` | Three tests of the premiums `priceQuote` returns |
+| `test/quote.test.ts` | Three tests of the premiums returned by `priceQuote` |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
 
 ## What you need
@@ -82,7 +82,7 @@ The same three tests pass, and `npm test` exits with status 0:
       Tests  3 passed (3)
 ```
 
-They passed before the change and after it, as they should: they test the premium `priceQuote` returns, and that is right both times. They say nothing about whether the interface and the factory should exist. A tool can flag an interface with one implementation as a hint for a reviewer; it cannot decide.
+They passed before the change and after it, as they should: they test the premium returned by `priceQuote`, and that is right both times. They say nothing about whether the interface and the factory should exist. A tool can flag an interface with one implementation as a hint for a reviewer; it cannot decide.
 
 Put the files back with `git restore src`.
 

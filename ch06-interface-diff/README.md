@@ -7,7 +7,7 @@ Quoting publishes a quote result that other modules read, Documents among them. 
 | File | What it holds |
 |---|---|
 | `src/quote-result.ts` | The published interface: the `QuoteResult` type and `getQuoteResult` |
-| `src/quote-schedule.ts` | A consumer: Documents' quote schedule, whose template names the fields it reads as text |
+| `src/quote-schedule.ts` | A consumer: Documents' quote schedule, whose template names its input fields as text |
 | `snapshot/quote-result.json` | The published interface at the last release: each exported name, and each member of each exported type, with its type |
 | `checks/interface-diff.ts` | The check, a short program on the TypeScript compiler API |
 | `observed/RUNS.md` | The runs this README describes, as recorded |

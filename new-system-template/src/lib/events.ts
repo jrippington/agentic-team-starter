@@ -19,7 +19,7 @@ export interface EventSink {
 const consoleSink: EventSink = { write: (event) => console.log(JSON.stringify(event)) };
 let sink: EventSink = consoleSink;
 
-// Sends events somewhere else, such as a list a test reads. Returns a function that restores the console.
+// Sends events somewhere else, such as a list read by a test. Returns a function that restores the console.
 export function useEventSink(next: EventSink): () => void {
   sink = next;
   return () => {

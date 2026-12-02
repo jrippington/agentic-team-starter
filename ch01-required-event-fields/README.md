@@ -6,9 +6,9 @@ A payment handler records a payment and emits an event about it. This exercise s
 
 | File | What it holds |
 |---|---|
-| `src/payment-handler.ts` | The handler. It records the payment a provider's notification describes and emits a `payment.recorded` or `payment.failed` event |
+| `src/payment-handler.ts` | The handler. It records the payment described in a provider's notification and emits a `payment.recorded` or `payment.failed` event |
 | `src/events.ts` | Where events go: standard output, or a recording sink that a test can read |
-| `required-event-fields.json` | The list the rule refers to: for each event type, the fields it must carry |
+| `required-event-fields.json` | The rule's list: for each event type, the fields required on it |
 | `test/payment-handler.test.ts` | Functional tests: is the payment recorded correctly? |
 | `test/telemetry-contract.test.ts` | The check. For each event type in the list, it sends a notification through the real handler and looks for every required field |
 | `observed/RUNS.md` | The runs this README describes, as recorded |

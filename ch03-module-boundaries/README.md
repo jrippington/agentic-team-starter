@@ -55,7 +55,7 @@ The code still compiles, and the summary still shows a premium. It is the wrong 
 
 ## What the check prints
 
-The check names the rule, the importing file and the internal file it reached into, and exits with status 1:
+The check names the rule, the importing file and the imported internal file, and exits with status 1:
 
 ```text
   error no-reach-in: src/quoting/internal/summary-builder.ts → src/policy/internal/premium-calculator.ts
@@ -109,8 +109,8 @@ Undo the change with `git restore src/policy/index.ts`.
 
 ## What the check does not catch
 
-- Whether a boundary is in the right place. The rule enforces the boundaries you drew; a design review by someone who knows the domain decides whether they are drawn well.
-- Which module may depend on which. This rule checks how one module imports another, not whether it may: Policy importing Documents through its `index.ts` would pass, because it makes no cycle. A complete boundary rule also lists, for each module, the modules it may use. Here, Policy should use neither of the others.
+- Whether a boundary is in the right place. The rule enforces the boundaries as you drew them; a design review by someone who knows the domain decides whether they are drawn well.
+- Which module may depend on which. This rule checks how one module imports another, not whether it may: Policy importing Documents through its `index.ts` would pass, because it makes no cycle. A complete boundary rule also lists, for each module, which modules it may use. Here, Policy should use neither of the others.
 - Whether two things belong together. No tool knows that two pieces of code change together; a change history is a hint to look, not a check.
 - The same dependency made another way: by copying the internal code instead of importing it, by reading another module's tables in the database, or by loading a module by name while the program runs.
 - A published interface that hands out internals under another name.

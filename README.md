@@ -1,6 +1,6 @@
 # Agentic team starter
 
-Small, separate exercises that accompany *Architecture for the Agentic Team*, three small examples for the methods in *Engineering the Agentic Team*, and a template for starting a new system with the first book's checks switched on. Each exercise shows one architectural rule and the check that enforces it; each example shows one method's tool at work. You run it and see it pass, make the change the rule or the method guards against, and read what it prints. Then you read what it cannot detect: every check misses some faults, and each README names the ones its check misses.
+Small, separate exercises that accompany *Architecture for the Agentic Team*, three small examples for the methods in *Engineering the Agentic Team*, and a template for starting a new system with the first book's checks switched on. Each exercise shows one architectural rule and the check that enforces it; each example shows one method's tool at work. You run it and see it pass, make the change guarded against by the rule or the method, and read what it prints. Then you read what it cannot detect: every check misses some faults, and each README names the faults missed by its check.
 
 The exercises are written in TypeScript and run on Node.js. The code borrows its names from a small insurance system with four modules: Quoting, Policy, Payments, and Documents. None of the exercises needs a database server: the two that use PostgreSQL run PGlite, a build of PostgreSQL that runs inside Node.
 
@@ -22,7 +22,7 @@ npm test
 
 The command differs from one exercise to another. Each folder's `README.md` gives it, says what you should see, gives the change to make as exact steps, and shows what the check prints after the change. Every exercise starts in a passing state.
 
-Each README also says how to undo its change. For a file you edited, `git restore <file>` in the exercise folder puts it back as it was.
+Each README also says how to undo its change. For an edited file, `git restore <file>` in the exercise folder puts it back as it was.
 
 ## The exercises
 
@@ -34,7 +34,7 @@ Each README also says how to undo its change. For a file you edited, `git restor
 | `ch05-replay` | 5 | A replay test: the same payment notification, delivered twice, is applied once | `npm test` |
 | `ch06-interface-diff` | 6 | An interface diff that accepts an added field and refuses a renamed one, and a rename done by expand and contract | `npm run check` |
 | `ch07-dependency-allowlist` | 7 | A policy that every installed package is on an allowlist, each entry with its reason | `npm run check` |
-| `ch07-secret-scan` | 7 | A secret scan over the code and over the log a test writes | `npm test` |
+| `ch07-secret-scan` | 7 | A secret scan over the code and over a test's log | `npm test` |
 | `ch08-one-implementation` | 8 | An interface with one implementation and a factory with one product, which the tests cannot tell you to keep or remove | `npm test` |
 | `ch10-mock-and-mutation` | 10 | Tests that only check a mock was called, over a planted bug, and the test against real data that finds it | `npm test` |
 
@@ -62,7 +62,7 @@ No exercise, example or template uses another's code or builds on another's resu
 
 ## Recorded runs
 
-Each exercise and example, and the template, keeps the runs its README describes in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date, and the output. Your timings will differ, and so will anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was seen, and under which versions.
+Each exercise and example, and the template, keeps a record of each run described in its README, in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date, and the output. Your timings will differ, and so will anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was seen, and under which versions.
 
 The workflow in `.github/workflows/exercises.yml` installs and runs every exercise, example and the template on each push to `main`, so the starting state of each one is known to pass.
 

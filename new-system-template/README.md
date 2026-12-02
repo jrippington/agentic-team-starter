@@ -11,19 +11,19 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 | `src/contacts/` | The example module: a list of contacts. `index.ts` is its published interface, the one file another module may import; `internal/contact-store.ts` keeps the contacts |
 | `src/lib/` | Shared code, which every module may use and which uses no module: the structured-event helper (`events.ts`) and the call counter the budgets read (`metrics.ts`) |
 | `test/` | The functional tests; `test/checks/` holds the tests that are checks, each reported by its file name |
-| `checks/module-map.json` | The modules, and the modules each may use |
+| `checks/module-map.json` | The modules, and which modules each may use |
 | `checks/dependency-rules.cjs` | The module-boundaries rule, built from the module map |
 | `checks/existing-violations.json` | Violations of the module-boundaries rule present when it was switched on: none |
 | `checks/dependency-allowlist.json` | The packages the project may use, each with its reason |
 | `.secretlintrc.json` | The secret scan's rules |
-| `checks/telemetry-contract.json` | Each event type, every field it may carry, which fields identify a person, and how long its events are kept: one event type |
+| `checks/telemetry-contract.json` | Each event type, its permitted fields, which fields identify a person, and how long its events are kept: one event type |
 | `checks/budgets.json` | What each path may spend, in counted calls: empty |
 | `checks/protected-paths.json` | The files that decide whether a change passes |
 | `checks/waivers.json` | Recorded, expiring exceptions to a rule: none |
 | `checks/residual-judgement-register.json` | What no check covers, who reviews it, and when |
 | `checks/verify.ts` | The verification command |
-| `checks/prove.ts` | Applies each planted change to a copy and shows the check it fails |
-| `planted/` | One planted bad change for each check, with the check it should fail |
+| `checks/prove.ts` | Applies each planted change to a copy and shows which check it fails |
+| `planted/` | One planted bad change for each check, with the check that should fail it |
 | `decisions/` | Decision records: `blank.md` to copy, and `0001-modules-and-allowed-dependencies.md`, filled |
 | `rule-cards/` | Rule cards: `blank.md` to copy, and `module-boundaries.md`, filled |
 | `intent-page.md` | A blank intent page, with the eight steps |
@@ -44,7 +44,7 @@ npm run verify
 
 ## What you should see
 
-Every check passes, each reported by the name of the rule it enforces:
+Every check passes, each reported by the name of its rule:
 
 ```text
 PASS  typecheck
@@ -69,7 +69,7 @@ A check that fails prints `FAIL`, its name and what it found, and `npm run verif
 |---|---|---|
 | `typecheck` | The code compiles under TypeScript's strict settings | `tsconfig.json` |
 | `tests` | The functional tests pass | `test/*.test.ts` |
-| `module-boundaries` | A module is used only through its `index.ts`, and only by the modules the map allows; `src/lib/` uses no module; there are no cycles | `checks/module-map.json`, `checks/dependency-rules.cjs` |
+| `module-boundaries` | A module is used only through its `index.ts`, and only by the modules allowed in the map; `src/lib/` uses no module; there are no cycles | `checks/module-map.json`, `checks/dependency-rules.cjs` |
 | `dependency-allowlist` | Every package that ships with the application, and every development tool, is on the allowlist with its reason | `checks/dependency-allowlist.json` |
 | `no-secrets` | No credential in the code, the tests, the checks or the records | `.secretlintrc.json` |
 | `performance-budgets` | Each path makes no more counted calls than its budget | `checks/budgets.json` |
@@ -111,7 +111,7 @@ name-in-event: The contact.added event carries the contact's name as well as its
           AssertionError: contact.added carries name, which checks/telemetry-contract.json does not list for it: expected [ Array(1) ] to deeply equal []
 ```
 
-`observed/RUNS.md` has the output for all eight. The key in `planted/credential-in-code/change.patch` is a stand-in, `FAKE` six times, in the format the scan's own pattern describes; the scan does not read `planted/`.
+`observed/RUNS.md` has the output for all eight. The key in `planted/credential-in-code/change.patch` is a stand-in, `FAKE` six times, in the format described by the scan's own pattern; the scan does not read `planted/`.
 
 ## Start a project from it
 
@@ -126,11 +126,11 @@ name-in-event: The contact.added event carries the contact's name as well as its
 2. Run `npm install`, then `npm run verify` and `npm run prove`. Every check passes, and every planted change fails its check.
 3. Commit, so that the protected-paths check has a base to compare each later change with.
 4. Write the intent page, `intent-page.md`, for the system you are about to build.
-5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code the telemetry test runs in `test/checks/telemetry-contract.test.ts`. Update the planted changes that name the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that needs them.
+5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that name the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that needs them.
 6. Replace the secret scan's example pattern in `.secretlintrc.json` with the formats of your own credentials.
 7. Change the package name in `package.json`, and add your own licence for your own code.
 
-From then on, for each rule you add: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that the check fails, write its rule card and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
+From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
 
 If the code already breaks the module-boundaries rule when you switch it on, list the violations in `checks/existing-violations.json` with `npx depcruise src --config checks/dependency-rules.cjs --output-type baseline --output-to checks/existing-violations.json`, and remove each line in the change that fixes it. The list may only shrink.
 
@@ -138,7 +138,7 @@ If the code already breaks the module-boundaries rule when you switch it on, lis
 
 Each rule card names what its check cannot see, and the register in `checks/residual-judgement-register.json` names who reviews it. Three are listed to start with: whether a module boundary is in the right place, whether each event field is marked correctly as identifying a person and kept for a period the organisation may keep it, and whether a package on the allowlist is safe. More generally:
 
-- A check sees the code and the files it is given. A dependency through a shared database table, a credential in a format no pattern describes, or an event written on a path no test runs is not seen.
+- A check sees the code and the files given to it. A dependency through a shared database table, a credential in a format not described by any pattern, or an event written on an untested path is not seen.
 - A budget counts calls. It is not a measurement of time, and it says nothing about a path with no budget.
 - The checks run on every change only if continuous integration runs them and the repository does not let a change merge without them. Set that up on the repository host; nothing in this folder can.
 

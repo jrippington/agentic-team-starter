@@ -1,6 +1,6 @@
 # A brief's scope, checked
 
-A task brief whose scope is written as paths, and a short program that compares the files a change touches with that scope. A path that ends in `/` covers everything under it. The rule: every change stays inside its brief.
+A task brief whose scope is written as paths, and a short program that compares the files touched by a change with that scope. A path that ends in `/` covers everything under it. The rule: every change stays inside its brief.
 
 ## What is here
 
@@ -62,7 +62,7 @@ Failed: 1 of 3 files is outside the brief's scope. Take it out of
 the change, or ask the brief's owner to widen the scope, as a decision of its own.
 ```
 
-Any file that the brief neither puts in scope nor out of bounds is refused too, as "not in scope": a brief's scope says what may change, so anything it does not name is outside it.
+Any file that the brief neither puts in scope nor out of bounds is refused too, as "not in scope": a brief's scope says what may change, so anything not named in it is outside it.
 
 Undo the change with `git restore change.patch`, and the check passes again.
 

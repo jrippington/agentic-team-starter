@@ -12,7 +12,7 @@ The things the business does, in the business's own words, not the code's.
 |---|---|
 | | |
 
-## 2. For each fact the business would argue about, write which part of the system writes it
+## 2. For each fact that matters enough to argue about, write which part of the system writes it
 
 | Fact | Written by | Checked today by |
 |---|---|---|

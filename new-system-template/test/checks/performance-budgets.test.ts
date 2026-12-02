@@ -1,6 +1,6 @@
 // The performance-budgets check. For each path in checks/budgets.json, it runs
 // the path, counts its calls and compares each count with the budget. A
-// budget for a path this file cannot run fails, so that no budget goes
+// budget for a path missing from this file fails, so that no budget goes
 // untested.
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ const budgets: { paths: Record<string, { calls?: Record<string, number> }> } = J
   readFileSync(new URL('../../checks/budgets.json', import.meta.url), 'utf8'),
 );
 
-// The paths a budget may name, and the code each runs. Add each new path here.
+// The paths available to a budget, and the code run for each. Add each new path here.
 const paths: Record<string, () => void> = {
   'add-contact': () => createContactsModule().add('Ada Lovelace', 'ada@example.org', 'corr-budget'),
 };

@@ -2,7 +2,7 @@
   "name": "ch01-required-event-fields",
   "version": "1.0.0",
   "private": true,
-  "description": "A payment handler and the list of fields every event it emits must carry.",
+  "description": "A payment handler and the list of required fields for each of its events.",
   "license": "MIT",
   "type": "module",
   "engines": {

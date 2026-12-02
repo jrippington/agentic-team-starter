@@ -1,6 +1,6 @@
 # Instructions for coding agents working in this project
 
-`AGENTS.md` is a file several coding agents read at the start of a session. If yours reads a file with another name, make that file point to this one rather than copying it, so that there is one set of instructions to keep up to date.
+`AGENTS.md` is a file read by several coding agents at the start of a session. If yours reads a file with another name, make that file point to this one rather than copying it, so that there is one set of instructions to keep up to date.
 
 ## Build and check
 
@@ -18,7 +18,7 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, an
 
 - Use another module only through its `index.ts`. Never import from another module's `internal/` folder.
 - Do not add a module, or a dependency between modules, without a line in the module map, and that line is a rule change.
-- Write structured events only with `recordEvent` from `src/lib/events.ts`, and only with the fields `checks/telemetry-contract.json` lists for the event's type.
+- Write structured events only with `recordEvent` from `src/lib/events.ts`, and only with the fields listed in `checks/telemetry-contract.json` for the event's type.
 - Never put a person's name, email address or other personal details in an event or a log line. Use the identifier of the record instead.
 - Never write a secret, such as a key or a password, in code, tests or logs. Read credentials from the environment.
 
@@ -30,4 +30,4 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, an
 
 ## Which source settles a disagreement
 
-The code says what the system does. The rule cards and the decision records say what it must do. If a comment, a document or something you remember from an earlier session disagrees with them, follow them and report the disagreement.
+The code says what the system does. The rule cards and the decision records say what it must do. If a comment, a document or your memory of an earlier session disagrees with them, follow them and report the disagreement.

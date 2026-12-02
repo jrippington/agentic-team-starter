@@ -44,7 +44,7 @@ Four tests pass and one is skipped:
 
 ## Make the bad change: break the real query
 
-This is mutation testing by hand: break the thing the tests say they test, and see whether any test fails.
+This is mutation testing by hand: break what the tests say they test, and see whether any test fails.
 
 1. Open `src/premium-repository.ts`.
 2. Change `WHERE policy_id = $1` to `WHERE policy_id <> $1`. The query now returns some other policy's premium.

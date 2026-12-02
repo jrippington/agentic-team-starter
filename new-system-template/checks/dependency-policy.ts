@@ -1,5 +1,5 @@
 // The dependency-allowlist check. Every package that ships with the
-// application, including those its dependencies bring in, must be on the
+// application, including those brought in by its dependencies, must be on the
 // allowlist's runtime list, and every development tool named in package.json
 // on its tools list, each with the reason it is allowed.
 import { readFileSync } from 'node:fs';
@@ -31,7 +31,7 @@ export function checkDependencies(): string[] {
     }
   }
 
-  // The version installed, from the lockfile, following a link to the folder it points at.
+  // The version installed, from the lockfile, following a link to its target folder.
   const installedVersion = (name: string, asked: string) => {
     const entry = lock.packages[`node_modules/${name}`];
     const target = entry?.link && entry.resolved ? lock.packages[entry.resolved] : entry;

@@ -1,4 +1,4 @@
-// The part of a database connection the repository uses. PGlite provides it.
+// The part of a database connection used by the repository. PGlite provides it.
 export interface Database {
   query<T>(sql: string, params?: unknown[]): Promise<{ rows: T[] }>;
 }

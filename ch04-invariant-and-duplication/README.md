@@ -66,7 +66,7 @@ Someone rewrites `adjustPolicy` to work out the amount owed from the list of adj
 
 ## What the property-based test prints
 
-The nine tests by example pass. Each makes at most one adjustment, and with one adjustment the new line gives the right answer. The property fails, and fast-check shrinks the failing case to the smallest it can find:
+The nine tests by example pass. Each makes at most one adjustment, and with one adjustment the new line gives the right answer. The property fails, and fast-check shrinks the failing case as far as it can:
 
 ```text
  × test/premium-invariant.test.ts > amount owed equals the premium at binding plus every adjustment since, each counted once 10ms

@@ -23,7 +23,7 @@ export interface Payment {
 
 export type PaymentStore = Map<string, Payment>;
 
-// Records the payment the notification describes and emits one event about it.
+// Records the payment described in the notification and emits one event about it.
 export function handlePaymentNotification(
   notification: ProviderNotification,
   payments: PaymentStore,

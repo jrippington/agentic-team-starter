@@ -1,5 +1,5 @@
 {
-  "description": "What no check covers, why, who reviews it, in which review and when. Every entry needs all five; an entry missing one fails the residual-judgement-register check. Add an entry whenever you find something a check cannot see that someone must still judge.",
+  "description": "What no check covers, why, who reviews it, in which review and when. Every entry needs all five; an entry missing one fails the residual-judgement-register check. Add an entry whenever something still needs a person's judgement because no check can see it.",
   "entries": [
     {
       "id": "module-boundary-placement",

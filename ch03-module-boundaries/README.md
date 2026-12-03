@@ -1,4 +1,6 @@
-# Module boundaries
+# Architecture, chapter 3: Module boundaries
+
+*Architecture for the Agentic Team*, Chapter 3.
 
 Three modules, each with one published file, and the structural rule that enforces the boundaries between them: a module may import another module only through that module's `index.ts`, and no chain of imports may lead back to where it started. dependency-cruiser checks the rule.
 
@@ -18,14 +20,14 @@ Quoting uses Policy and Documents, through their `index.ts` files. Policy and Do
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm run check
 ```
 
-## What you should see
+The check passes:
 
 ```text
 ✔ no dependency violations found (7 modules, 6 dependencies cruised)
@@ -80,7 +82,7 @@ Undo the change with `git restore src/quoting/internal/summary-builder.ts` and r
 3. At the end of the file, add:
 
    ```ts
-   // The welcome letter repeats the quote summary the customer accepted.
+   // The welcome letter repeats the quote summary accepted by the customer.
    export function welcomeLetter(quote: Quote): string {
      return `Welcome to your policy.\n\n${buildQuoteSummary(quote)}`;
    }
@@ -88,7 +90,7 @@ Undo the change with `git restore src/quoting/internal/summary-builder.ts` and r
 
 4. Run `npm run check`.
 
-Every import still goes through an `index.ts`, so `no-reach-in` has nothing to report. But Policy now depends on Quoting, which depends on Policy.
+Every import still goes through an `index.ts`, so `no-reach-in` reports nothing. But Policy now depends on Quoting, which depends on Policy.
 
 ## What the check prints
 
@@ -107,14 +109,10 @@ x 1 dependency violations (1 errors, 0 warnings). 7 modules, 7 dependencies crui
 
 Undo the change with `git restore src/policy/index.ts`.
 
-## What the check does not catch
+## What the check misses
 
 - Whether a boundary is in the right place. The rule enforces the boundaries as you drew them; a design review by someone who knows the domain decides whether they are drawn well.
 - Which module may depend on which. This rule checks how one module imports another, not whether it may: Policy importing Documents through its `index.ts` would pass, because it makes no cycle. A complete boundary rule also lists, for each module, which modules it may use. Here, Policy should use neither of the others.
-- Whether two things belong together. No tool knows that two pieces of code change together; a change history is a hint to look, not a check.
+- Whether two things belong together. No tool can tell from the code that two pieces of it change together. A change history can suggest it, and a person decides.
 - The same dependency made another way: by copying the internal code instead of importing it, by reading another module's tables in the database, or by loading a module by name while the program runs.
 - A published interface that hands out internals under another name.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 3.

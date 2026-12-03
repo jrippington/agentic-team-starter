@@ -9,8 +9,8 @@ index 404c99e..5998b28 100644
 +    },
 +    {
 +      "id": "invitation-wording",
-+      "what": "Whether the wording of an invitation is right for the person it is sent to",
-+      "whyNotChecked": "A test can say that a greeting has a name in it, not whether it reads well",
++      "what": "Whether the wording of an invitation is right for the person receiving it",
++      "whyNotChecked": "A test can check that a greeting holds a name; whether it reads well needs a person",
 +      "reviewer": "",
 +      "review": "Review of the change that adds or changes the wording",
 +      "when": "On every change to an invitation's wording"

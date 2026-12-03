@@ -1,6 +1,6 @@
-// The contacts module's published interface: the one file another module may
-// import. The module keeps a list of contacts. It is an example of the shape
-// a module takes here; replace it with your first module.
+// The contacts module's published interface: the only file in the module
+// open to other modules. The module keeps a list of contacts. It shows the
+// shape of a module here; replace it with your first module.
 import { randomUUID } from 'node:crypto';
 import { recordEvent } from '../lib/events.ts';
 import { createContactStore, tidyName, type Contact } from './internal/contact-store.ts';

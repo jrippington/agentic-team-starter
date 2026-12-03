@@ -1,4 +1,6 @@
-# Secret scan
+# Architecture, chapter 7: Secret scan
+
+*Architecture for the Agentic Team*, Chapter 7.
 
 A payment handler that logs, and a secret scan over the code and over the log written by the handler's test. The rule: no secret in code or logs. The scan is secretlint, with its recommended rules and one pattern rule for the payment provider's credential, which in this exercise is `prov_live_` followed by 24 letters or digits.
 
@@ -12,20 +14,18 @@ A payment handler that logs, and a secret scan over the code and over the log wr
 | `.secretlintrc.json` | The scan's rules |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
 
-`npm test` runs the test, then the scan over `src/`, `test/`, and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files ignored by Git, and the repository ignores `logs/`.
+`npm test` runs the test, then the scan over `src/`, `test/` and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files ignored by Git, and the repository ignores `logs/`.
 
 ## What you need
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm test
 ```
-
-## What you should see
 
 The test passes. The scan runs after it and prints nothing, which means it found nothing:
 
@@ -66,19 +66,15 @@ On your machine, the first line shows the full path of the log. The first line o
 {"level":"debug","message":"provider request","request":{"url":"https://provider.example/v1/captures","headers":{"authorization":"Bearer prov_live_FAKEFAKEFAKEFAKEFAKEFAKE"},"body":{"paymentReference":"pay_2001","amountPence":41233}}}
 ```
 
-secretlint masks what it reports. In version 13.1.0 it masks every value in the message, so the name of the pattern ("payment provider credential") is masked along with the credential. The rule's identifier, at the end of the line, says which rule fired.
+secretlint masks what it reports. In version 13.1.0 it masks every value in the message, so the name of the pattern ("payment provider credential") is masked along with the credential. The rule's identifier, at the end of the line, names the rule that fired.
 
 The scan of `src/` finds nothing, because the source holds no credential, only a line that logs one. A scan of the code alone would have missed this change.
 
 Undo the change with `git restore src/capture-payment.ts`, then run `npm test` again. The test writes a new log, and the scan passes.
 
-## What the check does not catch
+## What the check misses
 
 - A secret in a form not described by any rule: a credential in another format, one split across two log fields or encoded, or a password chosen by a person.
-- A log not written by the tests. The scan sees the logs of the paths exercised by the tests. Any debugging line on another path leaks in production and nowhere here.
-- Intent. The scan finds strings that look like secrets; it does not know what the code means to do with them. That needs a security review by a named person.
+- A log not written by the tests. The scan reads only the logs written while the tests run. A debugging line on another path writes its secret in production, where this scan does not run.
+- What the code does with a secret. The scan matches strings that look like secrets, and nothing more; how the code handles a credential needs a security review by a named person.
 - Where a secret has already gone. A scan does not take back a log line that has been shipped. Any credential that has reached a real log has to be revoked and replaced.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 7.

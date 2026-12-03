@@ -10,7 +10,7 @@ describe('premium repository', () => {
     expect(db.query).toHaveBeenCalledWith(expect.stringContaining('FROM policy_premiums'), ['POL-4001']);
   });
 
-  it('returns the premium from the row the database returns', async () => {
+  it('returns the premium from the row returned by the database', async () => {
     const db = { query: vi.fn().mockResolvedValue({ rows: [{ premium_pence: 45_000 }] }) };
 
     const premium = await createPremiumRepository(db).findCurrentPremium('POL-4001');

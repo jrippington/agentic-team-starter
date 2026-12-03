@@ -1,5 +1,5 @@
-// The telemetry-contract check. It drives the real code, keeps every event it
-// writes, and holds each to checks/telemetry-contract.json: the type is
+// The telemetry-contract check. It drives the real code, keeps every event
+// written, and holds each to checks/telemetry-contract.json: the type is
 // listed, every required field is present, and no field is outside the list.
 // It also checks the contract itself: every type says how long its events are
 // kept, and every field says whether it identifies a person.
@@ -27,7 +27,7 @@ function runEveryPath(): void {
   contacts.add('Ada Lovelace', 'ada@example.org', 'corr-telemetry');
 }
 
-it('every event carries the fields its type lists, and no others', () => {
+it('every event carries the fields listed for its type, and no others', () => {
   const events: StructuredEvent[] = [];
   const restore = useEventSink({ write: (event) => events.push(event) });
   try {
@@ -46,10 +46,10 @@ it('every event carries the fields its type lists, and no others', () => {
     const listed = rule.fields ?? {};
     for (const [field, { required }] of Object.entries(listed)) {
       const value = event.fields[field];
-      if (required === true && (value === undefined || value === '')) problems.push(`${event.type} has no ${field}, which it requires`);
+      if (required === true && (value === undefined || value === '')) problems.push(`${event.type} has no ${field}, a required field`);
     }
     for (const field of Object.keys(event.fields)) {
-      if (!Object.hasOwn(listed, field)) problems.push(`${event.type} carries ${field}, which checks/telemetry-contract.json does not list for it`);
+      if (!Object.hasOwn(listed, field)) problems.push(`${event.type} carries ${field}, a field not listed for it in checks/telemetry-contract.json`);
     }
   }
   expect(problems, problems.join('\n')).toEqual([]);

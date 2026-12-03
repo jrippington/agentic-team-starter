@@ -1,4 +1,6 @@
-# Required event fields
+# Architecture, chapter 1: Required event fields
+
+*Architecture for the Agentic Team*, Chapter 1.
 
 A payment handler records a payment and emits an event about it. This exercise shows a test that enforces the rule "every event of a named type carries the fields listed for it", and a change that breaks the rule while every functional test still passes.
 
@@ -7,7 +9,7 @@ A payment handler records a payment and emits an event about it. This exercise s
 | File | What it holds |
 |---|---|
 | `src/payment-handler.ts` | The handler. It records the payment described in a provider's notification and emits a `payment.recorded` or `payment.failed` event |
-| `src/events.ts` | Where events go: standard output, or a recording sink that a test can read |
+| `src/events.ts` | Where events go: standard output, or a recording sink, which keeps them for a test to read |
 | `required-event-fields.json` | The rule's list: for each event type, the fields required on it |
 | `test/payment-handler.test.ts` | Functional tests: is the payment recorded correctly? |
 | `test/telemetry-contract.test.ts` | The check. For each event type in the list, it sends a notification through the real handler and looks for every required field |
@@ -17,14 +19,12 @@ A payment handler records a payment and emits an event about it. This exercise s
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm test
 ```
-
-## What you should see
 
 Four tests pass: two functional tests, and one contract test for each event type.
 
@@ -60,11 +60,11 @@ The functional tests still pass: the payment is recorded correctly. The contract
    → payment.recorded is missing required fields: expected [ 'policyId' ] to deeply equal []
 ```
 
-Without the policy identifier, whoever reads the log when a payment goes wrong cannot tell which policy it was for. No functional test asks about that, which is why the rule needs a check of its own.
+Without the policy identifier, whoever reads the log when a payment goes wrong cannot tell which policy it was for. No functional test checks the event's fields, so the rule needs a check of its own.
 
 Put the line back with `git restore src/payment-handler.ts`.
 
-## What the check does not catch
+## What the check misses
 
 The check looks for each field; it does not look at what the field holds. Any field that is present and useless passes, whether it is empty or holds the wrong identifier. To see this:
 
@@ -77,8 +77,4 @@ The check looks for each field; it does not look at what the field holds. Any fi
 2. Run `npm test`. All four tests pass, although every `payment.recorded` event now carries the payment's own reference where the policy should be.
 3. Run `git restore src/payment-handler.ts`.
 
-The check also misses any event type that is not in `required-event-fields.json`, and any code path that emits an event but that the test's two notifications do not reach. Review covers these: whoever reviews a change that adds or alters an event type checks the list and the values, and someone traces one real payment from start to finish from time to time.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 1.
+The check also misses any event type that is not in `required-event-fields.json`, and any code path that emits an event and is not reached by the test's two notifications. Review covers these: whoever reviews a change that adds or alters an event type checks the list and the values, and someone traces one real payment from start to finish from time to time.

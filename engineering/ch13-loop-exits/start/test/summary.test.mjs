@@ -8,6 +8,6 @@ test('the summary shows the premium in pounds', () => {
   assert.match(summarise(quote), /£412\.33 a year/);
 });
 
-test('the summary shows the last day the quote can be accepted', () => {
+test('the summary shows the last day on which the quote can be accepted', () => {
   assert.equal(summarise(quote), 'Quote Q-1001: £412.33 a year, valid until 2026-04-01');
 });

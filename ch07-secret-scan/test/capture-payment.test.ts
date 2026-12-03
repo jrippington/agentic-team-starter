@@ -3,7 +3,7 @@ import { beforeAll, expect, it } from 'vitest';
 import { capturePayment, type ProviderRequest } from '../src/capture-payment.ts';
 import { createFileLogger } from '../src/logger.ts';
 
-// The log this test writes. The secret scan reads it after the test has run.
+// The log written by this test. The secret scan reads it after the test has run.
 const logFile = 'logs/capture-payment.log';
 
 // A stand-in for the provider's credential, in the provider's live format so

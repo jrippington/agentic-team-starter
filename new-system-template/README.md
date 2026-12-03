@@ -1,4 +1,6 @@
-# New system template
+# A template for a new system
+
+*Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that each check can fail.
 
 A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow, and one deliberately bad change for each check that shows the check can fail.
 
@@ -8,16 +10,16 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 
 | Path | What it holds |
 |---|---|
-| `src/contacts/` | The example module: a list of contacts. `index.ts` is its published interface, the one file another module may import; `internal/contact-store.ts` keeps the contacts |
-| `src/lib/` | Shared code, which every module may use and which uses no module: the structured-event helper (`events.ts`) and the call counter the budgets read (`metrics.ts`) |
+| `src/contacts/` | The example module: a list of contacts. `index.ts` is its published interface, the only file in the module open to other modules; `internal/contact-store.ts` keeps the contacts |
+| `src/lib/` | Shared code, which every module may use and which uses no module: the structured-event helper (`events.ts`) and the call counter read by the budgets check (`metrics.ts`) |
 | `test/` | The functional tests; `test/checks/` holds the tests that are checks, each reported by its file name |
 | `checks/module-map.json` | The modules, and which modules each may use |
 | `checks/dependency-rules.cjs` | The module-boundaries rule, built from the module map |
 | `checks/existing-violations.json` | Violations of the module-boundaries rule present when it was switched on: none |
-| `checks/dependency-allowlist.json` | The packages the project may use, each with its reason |
+| `checks/dependency-allowlist.json` | The packages allowed in the project, each with its reason |
 | `.secretlintrc.json` | The secret scan's rules |
 | `checks/telemetry-contract.json` | Each event type, its permitted fields, which fields identify a person, and how long its events are kept: one event type |
-| `checks/budgets.json` | What each path may spend, in counted calls: empty |
+| `checks/budgets.json` | How many counted calls each path may make: empty |
 | `checks/protected-paths.json` | The files that decide whether a change passes |
 | `checks/waivers.json` | Recorded, expiring exceptions to a rule: none |
 | `checks/residual-judgement-register.json` | What no check covers, who reviews it, and when |
@@ -35,14 +37,12 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 
 Node.js 22 (22.12 or later), npm and Git.
 
-## Run the checks
+## Start
 
 ```sh
 npm install
 npm run verify
 ```
-
-## What you should see
 
 Every check passes, each reported by the name of its rule:
 
@@ -107,8 +107,8 @@ Each prints, for example:
 name-in-event: The contact.added event carries the contact's name as well as its identifier.
   Planted to fail: telemetry-contract. Failed: telemetry-contract. As planted.
   FAIL  telemetry-contract
-        every event carries the fields its type lists, and no others
-          AssertionError: contact.added carries name, which checks/telemetry-contract.json does not list for it: expected [ Array(1) ] to deeply equal []
+        every event carries the fields listed for its type, and no others
+          AssertionError: contact.added carries name, a field not listed for it in checks/telemetry-contract.json: expected [ Array(1) ] to deeply equal []
 ```
 
 `observed/RUNS.md` has the output for all eight. The key in `planted/credential-in-code/change.patch` is a stand-in, `FAKE` six times, in the format described by the scan's own pattern; the scan does not read `planted/`.
@@ -128,24 +128,20 @@ name-in-event: The contact.added event carries the contact's name as well as its
 4. Write the intent page, `intent-page.md`, for the system you are about to build.
 5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that name the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that needs them.
 6. Replace the secret scan's example pattern in `.secretlintrc.json` with the formats of your own credentials.
-7. Change the package name in `package.json`, and add your own licence for your own code.
+7. Change the package name in `package.json`. The template's own files are under the MIT licence in `LICENSE`: keep that notice with them, and add your own licence for your own code.
 
-From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
+From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card, with the date on which the check was last seen red, and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
 
 If the code already breaks the module-boundaries rule when you switch it on, list the violations in `checks/existing-violations.json` with `npx depcruise src --config checks/dependency-rules.cjs --output-type baseline --output-to checks/existing-violations.json`, and remove each line in the change that fixes it. The list may only shrink.
 
-## What the checks do not catch
+## What the checks miss
 
-Each rule card names what its check cannot see, and the register in `checks/residual-judgement-register.json` names who reviews it. Three are listed to start with: whether a module boundary is in the right place, whether each event field is marked correctly as identifying a person and kept for a period the organisation may keep it, and whether a package on the allowlist is safe. More generally:
+Each rule card names what its check cannot see, and the register in `checks/residual-judgement-register.json` names who reviews it. Three are listed to start with: whether a module boundary is in the right place, whether each event field is marked correctly as identifying a person and kept no longer than the organisation is allowed to keep it, and whether a package on the allowlist is safe. More generally:
 
-- A check sees the code and the files given to it. A dependency through a shared database table, a credential in a format not described by any pattern, or an event written on an untested path is not seen.
-- A budget counts calls. It is not a measurement of time, and it says nothing about a path with no budget.
-- The checks run on every change only if continuous integration runs them and the repository does not let a change merge without them. Set that up on the repository host; nothing in this folder can.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that each check can fail.
+- A check reads only the code and the files given to it. A dependency through a shared database table, a credential in a format not described by any pattern, or an event written on an untested path passes every check.
+- A budget counts calls. It does not measure time, and the calls of a path with no budget are not counted.
+- The checks run on every change only if continuous integration runs them and the repository does not let a change merge without them. Set that up in the repository host's settings.
 
 ## Licence
 
-MIT, as for the rest of this repository. This folder has its own copy, [LICENSE](LICENSE), so that a copy of the folder includes it.
+The template is under the MIT licence, as is the rest of this repository. This folder has its own copy, [`LICENSE`](LICENSE), so that a copy of the folder includes it.

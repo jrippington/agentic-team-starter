@@ -1,7 +1,7 @@
 // Structured events: one record for each meaningful step, with a type, such as
 // "contact.added", and named fields. Which fields each type may carry is set
 // in checks/telemetry-contract.json; the test in test/checks/ holds every
-// event the code writes to that list.
+// event written by the code to that list.
 
 export type EventFields = Record<string, string | number | boolean>;
 

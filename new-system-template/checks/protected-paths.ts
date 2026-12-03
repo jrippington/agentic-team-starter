@@ -12,7 +12,7 @@ function git(...args: string[]): string[] {
   return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean);
 }
 
-// The files the change touches, given from this folder.
+// The files touched by the change, as paths from this folder.
 export function changedFiles(base = process.env.VERIFY_BASE || 'HEAD'): string[] {
   try {
     git('rev-parse', '--verify', `${base}^{commit}`);

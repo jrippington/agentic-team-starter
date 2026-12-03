@@ -1,6 +1,6 @@
 // The verification command: runs every check, the same way on your machine and
-// in continuous integration, and reports each by the name of the rule it
-// enforces. Exits with status 1 if any check fails.
+// in continuous integration, and reports each by the name of its rule. Exits
+// with status 1 if any check fails.
 //
 // Usage: npm run verify [-- --json <file>]
 import { spawnSync } from 'node:child_process';

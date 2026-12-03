@@ -28,7 +28,7 @@ it('every path stays within its budget', () => {
   for (const [name, budget] of Object.entries(budgets.paths)) {
     const run = paths[name];
     if (!run) {
-      problems.push(`checks/budgets.json sets a budget for ${name}, which this test does not run`);
+      problems.push(`checks/budgets.json sets a budget for ${name}, a path not run by this test`);
       continue;
     }
     resetCounts();

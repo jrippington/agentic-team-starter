@@ -6,7 +6,7 @@ export interface QuoteResult {
   // The indicative annual premium in pounds, rounded to the penny.
   premiumAnnual: string;
   currency: 'GBP';
-  // The last day the quote can be accepted, as an ISO 8601 date.
+  // The last day on which the quote can be accepted, as an ISO 8601 date.
   validUntil: string;
 }
 

@@ -1,7 +1,7 @@
-// The dependency policy. Every package this project installs must be on the
-// allowlist, each entry with the reason it is allowed. The check reads the
+// The dependency policy. Every package installed in this project must be on
+// the allowlist, each entry with the reason it is allowed. The check reads the
 // packages named in package.json and every package in package-lock.json,
-// which includes the packages that those bring in.
+// including the packages brought in by those.
 //
 // Any entry ending in "/*", such as "@esbuild/*", allows every package in
 // that scope.

@@ -1,6 +1,6 @@
 # NNNN. The decision, in one short statement
 
-Status: proposed, or accepted with the date, or replaced by the record that replaces it.
+Status: proposed, or accepted with the date and who accepted it, or replaced by the record that replaces it.
 
 ## Context
 
@@ -10,6 +10,18 @@ What made a decision necessary: the problem, the constraints, and what was known
 
 What was decided, precisely enough that someone reading the code could tell whether it follows the decision. Name the rule card and the check, if the decision has them.
 
+## Alternatives considered
+
+Each option that was weighed and not chosen, and why not.
+
 ## Consequences
 
 What the decision makes easier and what it makes harder. What it now misses, and who reviews that.
+
+## Where it sits on the reversal scale
+
+What would have to change to undo it: only this code, other modules, data already written, code outside your control, or people's understanding of the system.
+
+## What would undo it
+
+The changes that would reverse the decision, on purpose or by accident, and what each would bring back.

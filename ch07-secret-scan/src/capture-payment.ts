@@ -21,7 +21,7 @@ export interface PaymentToCapture {
   amountPence: number;
 }
 
-// Asks the payment provider to take a payment the customer has authorised,
+// Asks the payment provider to take a payment authorised by the customer,
 // and logs the request and its outcome without the credential.
 export async function capturePayment(
   payment: PaymentToCapture,

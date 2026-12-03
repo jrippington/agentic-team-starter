@@ -1,4 +1,6 @@
-# A retrieval benchmark
+# Engineering, chapter 8: A retrieval benchmark
+
+*Engineering the Agentic Team*, Chapter 8.
 
 A small question set, each question with its verified source, put to lexical search over a small codebase, and scored by type of question, with and without a glossary entry. Lexical search finds text by matching terms, as `grep` does; this one weights a term by how few files it appears in, as search engines do. It cannot match a word used by neither the question nor the code.
 
@@ -18,14 +20,14 @@ A small question set, each question with its verified source, put to lexical sea
 
 Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git for the undo.
 
-## Run the benchmark
+## Start
 
 ```sh
 npm install
 npm run measure
 ```
 
-## What you should see
+It prints:
 
 ```text
 Retrieval benchmark: 8 questions, lexical search over 9 files in codebase/,
@@ -50,7 +52,7 @@ What changed recently in V       0 of 1                        0 of 1
 All questions                    6 of 8                        7 of 8
 ```
 
-Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file says "expiry", and the files that say "quote" most often are not the one that decides. With the glossary's code terms added, the file that decides, `src/quoting/freshness.ts`, comes third, behind two that use it. Q08 misses either way, and should: what changed recently is answered by the repository's history, which a search of the files cannot reach. The benchmark keeps the question so that the gap stays visible.
+Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file says "expiry", and the files that say "quote" most often are not the one that decides. With the glossary's code terms added, the file that decides, `src/quoting/freshness.ts`, comes third, behind two that use it. Q08 misses either way, and should: what changed recently is answered by the repository's history, and the search covers only the files. The benchmark keeps the question so that the gap stays visible.
 
 ## Make the bad change
 
@@ -76,17 +78,13 @@ Where is X defined               2 of 3                        2 of 3
 All questions                    6 of 8                        6 of 8
 ```
 
-The benchmark is a measurement, so it exits with status 0 either way. What shows the regression is the comparison with the earlier run, which is why each run is worth keeping.
+The benchmark is a measurement, so it exits with status 0 either way. Only a comparison with the earlier run shows the regression, so keep the output of each run.
 
 Undo the change with `git restore glossary.json`.
 
-## What the benchmark does not catch
+## What the benchmark misses
 
 - Whether the file found answers the question. A hit means the verified source was among the first three results; a person still has to read it, and an answer generated from it can still miss the question.
 - Questions about what calls what, beyond names. Q04 and Q05 succeed because the names appear in the callers; a use through a string or a template would not be found.
-- Anything outside the eight questions. Eight questions show the method, not the quality of a search over your code; build your own set from questions your team actually needed answered.
+- Anything outside the eight questions. Eight questions are enough to show the method, and too few to measure a search over your code; build your own set from real questions asked in your team's work.
 - A glossary that has gone stale. When the code's words change, the entry stops helping, and only running the benchmark again shows it.
-
-## In the book
-
-*Engineering the Agentic Team*, Chapter 8.

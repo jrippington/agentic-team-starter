@@ -1,6 +1,8 @@
-# Dependency allowlist
+# Architecture, chapter 7: Dependency allowlist
 
-A small package, with an allowlist of its permitted packages and the reason for each. A short program checks every package named in `package.json`, and every package in `package-lock.json`, against the list. The rule: only allowlisted dependencies.
+*Architecture for the Agentic Team*, Chapter 7.
+
+A small package, with an allowlist of its permitted packages and the reason for each. A short program checks every package named in `package.json`, and every package in `package-lock.json`, against the list. The rule: every dependency is on the allowlist.
 
 ## What is here
 
@@ -11,20 +13,20 @@ A small package, with an allowlist of its permitted packages and the reason for 
 | `checks/dependency-policy.ts` | The check |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
 
-The lockfile lists 32 packages, more than npm installs on any one machine. esbuild, which tsx uses, publishes its program as a separate package for each platform; the lockfile lists them all, and npm installs only the one for yours. The single entry `@esbuild/*` allows them.
+The lockfile lists 32 packages, more than npm installs on any one machine. esbuild, a package used by tsx, publishes its program as a separate package for each platform; the lockfile lists them all, and npm installs only the one for yours. The single entry `@esbuild/*` allows them.
 
 ## What you need
 
 Node.js 22 (22.12 or later) and npm, with network access to the npm registry.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm run check
 ```
 
-## What you should see
+The check passes:
 
 ```text
 Dependency policy: 32 packages in package-lock.json checked against allowlist.json
@@ -62,13 +64,9 @@ it is needed, so that the addition is reviewed as a change of its own.
 
 Undo the change with `npm uninstall date-fns`. That puts `package.json` and `package-lock.json` back exactly as they were, and the check passes again.
 
-## What the check does not catch
+## What the check misses
 
-- Whether an allowed package is safe. The allowlist approves names, not what a new version of an approved package does. The lockfile pins each version and its integrity hash, which is one reason any change to the lockfile deserves review.
+- Whether an allowed package is safe. The allowlist holds names only, and a new version of an allowed package passes the check whatever it does. The lockfile pins each version and its integrity hash, so a new version arrives only through a change to the lockfile, and that change needs a reviewer.
 - Code that arrives without a package: copied into the source, fetched by a script, or run with `npx` without being installed.
-- Whether a reason is a good one. The check requires a reason; only a reviewer can judge it. A dependency policy is not a security review.
+- Whether a reason is a good one. The check requires a reason, and a reviewer judges whether it is good enough.
 - A change to the allowlist itself. Adding a package and its allowlist entry in one change passes the check, so a reviewer should look for that change.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 7.

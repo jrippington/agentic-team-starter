@@ -4,7 +4,7 @@ The runs described in this template's README, as they were recorded.
 
 | | |
 |---|---|
-| Date | 13 November 2026 |
+| Date | 2 December 2026 |
 | Operating system | Darwin 27.0.0 (from `uname -sr`) |
 | Node.js | v22.23.1, with npm 10.9.8 |
 | Tools | TypeScript 6.0.3, Vitest 5.1.0 (with Vite 8.3.7), dependency-cruiser 18.7.2, secretlint 13.1.0 with `@secretlint/secretlint-rule-preset-recommend` 13.1.0 and `@secretlint/secretlint-rule-pattern` 13.1.0, and tsx 4.23.15 |
@@ -62,8 +62,8 @@ expired-waiver: A waiver for the performance budget, which expired on 30 June 20
 name-in-event: The contact.added event carries the contact's name as well as its identifier.
   Planted to fail: telemetry-contract. Failed: telemetry-contract. As planted.
   FAIL  telemetry-contract
-        every event carries the fields its type lists, and no others
-          AssertionError: contact.added carries name, which checks/telemetry-contract.json does not list for it: expected [ Array(1) ] to deeply equal []
+        every event carries the fields listed for its type, and no others
+          AssertionError: contact.added carries name, a field not listed for it in checks/telemetry-contract.json: expected [ Array(1) ] to deeply equal []
 
 over-budget: With a budget of one save for adding a contact, adding a contact saves it twice: once as given and once with its name tidied.
   Planted to fail: performance-budgets. Failed: performance-budgets. As planted.
@@ -94,5 +94,5 @@ unlisted-package: A package for tidying text, which is not on the allowlist and 
         tidy-text 2.1.0, a dependency of the application named in package.json, is not on the allowlist
         text-case 1.4.2 ships with the application, brought in by tidy-text, and is not on the allowlist
 
-All 8 planted changes failed the check each was planted to fail, and no other.
+All 8 planted changes failed as planted: each failed its own check, and no other.
 ```

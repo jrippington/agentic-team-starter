@@ -10,7 +10,7 @@ describe('renewal notice', () => {
     expect(repository.findCurrentPremium).toHaveBeenCalledWith('POL-4001');
   });
 
-  it('shows the premium the repository returns', async () => {
+  it('shows the premium returned by the repository', async () => {
     const repository = { findCurrentPremium: vi.fn().mockResolvedValue(45_000) };
 
     const notice = await renewalNotice(repository, 'POL-4001');

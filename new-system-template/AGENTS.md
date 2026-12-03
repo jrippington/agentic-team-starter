@@ -2,22 +2,21 @@
 
 `AGENTS.md` is a file read by several coding agents at the start of a session. If yours reads a file with another name, make that file point to this one rather than copying it, so that there is one set of instructions to keep up to date.
 
-## Build and check
+## Build and test
 
 - `npm ci` installs the exact packages in `package-lock.json`. Do not add a package: every package must be on the allowlist in `checks/dependency-allowlist.json`, and adding one is a rule change of its own.
 - `npm test` runs the functional tests.
-- `npm run verify` runs every check. Run it before you say a change is done, and report any check that fails, with what it printed.
 
 ## Structure
 
 Each module is a folder under `src/`. Its `index.ts` is its published interface; everything else in the folder, including `internal/`, belongs to the module. Shared code is in `src/lib/`. `checks/module-map.json` lists the modules and which modules each may use.
 
-## Rules you must follow
+## Rules
 
 Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, and what each check cannot see; the records in `decisions/` say what was decided.
 
 - Use another module only through its `index.ts`. Never import from another module's `internal/` folder.
-- Do not add a module, or a dependency between modules, without a line in the module map, and that line is a rule change.
+- Do not add a module, or a dependency between modules, without a line in the module map. That line is a rule change.
 - Write structured events only with `recordEvent` from `src/lib/events.ts`, and only with the fields listed in `checks/telemetry-contract.json` for the event's type.
 - Never put a person's name, email address or other personal details in an event or a log line. Use the identifier of the record instead.
 - Never write a secret, such as a key or a password, in code, tests or logs. Read credentials from the environment.
@@ -31,3 +30,7 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, an
 ## Which source settles a disagreement
 
 The code says what the system does. The rule cards and the decision records say what it must do. If a comment, a document or your memory of an earlier session disagrees with them, follow them and report the disagreement.
+
+## When you are done
+
+Run `npm run verify` before you say a change is done. It runs every check; report what it printed, and any check that failed.

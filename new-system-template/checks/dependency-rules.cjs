@@ -1,7 +1,7 @@
 // The module-boundaries rule, for dependency-cruiser, built from
 // checks/module-map.json. A module's published interface is its index.ts;
 // nothing else in a module may be imported by another module. Each module may
-// use only the modules the map lists for it. Every module may use src/lib,
+// use only the modules listed for it in the map. Every module may use src/lib,
 // which uses no module. There are no cycles. Violations present when the rule
 // was switched on are listed in checks/existing-violations.json, which may
 // only shrink.

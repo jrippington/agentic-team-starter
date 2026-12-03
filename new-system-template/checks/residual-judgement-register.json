@@ -4,15 +4,15 @@
     {
       "id": "module-boundary-placement",
       "what": "Whether each module boundary is in the right place",
-      "whyNotChecked": "The check enforces the boundaries in the module map; no tool knows the business's language well enough to say where they should be",
+      "whyNotChecked": "The check enforces the boundaries in the module map; where they should be depends on the business's language, which a person has to read",
       "reviewer": "A design reviewer who knows the domain",
       "review": "Design review of the change",
       "when": "On every change that adds, splits or merges a module, or adds a line to the module map"
     },
     {
       "id": "personal-data-in-events",
-      "what": "Whether each event field is marked correctly as identifying a person or not, and whether each event type's retention period is one the organisation may keep",
-      "whyNotChecked": "The test holds events to the contract; it cannot tell what a field means or what the law allows",
+      "what": "Whether each event field is marked correctly as identifying a person or not, and whether each event type is kept no longer than the organisation is allowed to keep it",
+      "whyNotChecked": "The test compares events with the contract; what a field means, and what the law allows, need a person",
       "reviewer": "The owner of the data, with the organisation's data protection officer",
       "review": "Review of the change to the telemetry contract",
       "when": "On every change that adds an event type or a field to the telemetry contract"
@@ -20,7 +20,7 @@
     {
       "id": "allowlisted-package-safety",
       "what": "Whether a package on the dependency allowlist is safe to use",
-      "whyNotChecked": "The allowlist check is a policy check: it says whether a package was approved, not whether it is safe",
+      "whyNotChecked": "The allowlist check is a policy check: it shows whether a package was approved, and whether the package is safe needs a review",
       "reviewer": "The rule's owner, who approves the entry",
       "review": "Review of the change that adds the allowlist entry",
       "when": "On every change to checks/dependency-allowlist.json"

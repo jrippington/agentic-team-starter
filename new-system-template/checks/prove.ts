@@ -81,10 +81,13 @@ for (const name of names) {
   }
 }
 
-const count = names.length === 1 ? 'The 1 planted change' : `All ${names.length} planted changes`;
+const passed =
+  names.length === 1
+    ? 'The planted change failed as planted: it failed its own check, and no other.'
+    : `All ${names.length} planted changes failed as planted: each failed its own check, and no other.`;
 console.log(
   differs === 0
-    ? `${count} failed the check each was planted to fail, and no other.`
+    ? passed
     : `${differs} of ${names.length} planted changes did not fail as planted.`,
 );
 process.exitCode = differs === 0 && names.length > 0 ? 0 : 1;

@@ -1,8 +1,8 @@
 // The retrieval benchmark. Each question is put to lexical search over the
 // files in codebase/, twice: as it is worded, and with the glossary's code
 // terms added for any business term in the question. A question succeeds
-// when one of its verified sources is among the results a person would
-// inspect, a number fixed in questions.json before anything is run.
+// when one of its verified sources is among the first results, as many as a
+// person would inspect, a number fixed in questions.json before anything is run.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -30,7 +30,7 @@ const files = (function walk(dir: string): string[] {
 })(root).sort();
 const texts = new Map(files.map((file) => [file, readFileSync(join(root, file), 'utf8').toLowerCase()]));
 
-// Words a search would not use to tell files apart.
+// Words too common to tell files apart.
 const stopwords = new Set(
   'a an and are can do does for how in is it of on only the this to was we what when where which who why with'.split(' '),
 );

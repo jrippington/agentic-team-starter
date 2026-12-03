@@ -1,4 +1,6 @@
-# Replay
+# Architecture, chapter 5: Replay
+
+*Architecture for the Agentic Team*, Chapter 5.
 
 A handler for the payment provider's notifications, on a real PostgreSQL database, and a replay test that delivers the same notification twice. The rule: a payment notification is applied at most once, however many times it is delivered. The provider's notification identifier is the idempotency key, and the handler records it in the same transaction as the payment.
 
@@ -18,14 +20,14 @@ The database is PGlite, PostgreSQL compiled to WebAssembly, which runs inside No
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm test
 ```
 
-## What you should see
+All three tests pass:
 
 ```text
  ✓ test/replay.test.ts > payment notification handler > records one payment when the same notification is delivered twice 705ms
@@ -63,7 +65,7 @@ The other two tests pass. The replay test fails with two payments where there sh
    → payments recorded: expected 2 to be 1 // Object.is equality
 ```
 
-The provider took the money once; the ledger says it was paid twice.
+The provider took the money once; the ledger records it as paid twice.
 
 ## Fix it: the key and its record in one transaction
 
@@ -77,7 +79,7 @@ Run `npm test`. All three tests pass.
 
 ## Try the half fix
 
-Recording the key outside a transaction looks almost the same, and the replay test cannot tell the difference.
+Recording the key outside a transaction looks almost the same, and the replay test passes both.
 
 1. Replace the body of `handleNotification` again, this time with:
 
@@ -111,13 +113,9 @@ In that test the database refuses the payment, because an amount of zero breaks 
 
 Run `git restore src/notification-handler.ts` to finish.
 
-## What the check does not catch
+## What the check misses
 
 - Order. Any "failed" notice that arrives after the "succeeded" notice for the same payment is a different notification, with its own identifier, so this handler records both. Which one wins is a separate rule, and it needs an ordering test of its own.
 - Two deliveries at the same moment. PGlite gives the tests one connection, so they deliver one notification after another. The primary key on `handled_notifications` still lets only one of two simultaneous inserts succeed, but showing that needs a test with two connections to a full PostgreSQL server, with the order of the steps under the test's control.
 - The choice of key. A key taken from the wrong field would pass all three tests: the payment reference, say, when one payment can have several notifications. Whether the provider's notification identifier really is the same on every delivery is a question for the provider's documentation, not for a test.
-- More generally, a clean run is weak evidence. The tests run the deliveries someone thought of. Whoever reviews a change to an entry point like this one checks it against the rules for repeated and late arrivals.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 5.
+- More generally, a clean run shows only that the deliveries written into the tests were handled correctly. Whoever reviews a change to an entry point like this one checks it against the rules for repeated and late arrivals.

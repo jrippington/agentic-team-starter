@@ -1,6 +1,8 @@
-# Interface diff
+# Architecture, chapter 6: Interface diff
 
-Quoting publishes a quote result that other modules read, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed, or retyped one. Then the exercise makes the same rename safely, by expand and contract.
+*Architecture for the Agentic Team*, Chapter 6.
+
+Quoting publishes a quote result, and other modules read it, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed, or retyped one. Then the exercise makes the same rename safely, by expand and contract.
 
 ## What is here
 
@@ -18,14 +20,14 @@ The two versions of the published schema are the snapshot, which is the last rel
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the check
+## Start
 
 ```sh
 npm install
 npm run check
 ```
 
-## What you should see
+The check passes:
 
 ```text
 Interface diff: src/quote-result.ts against snapshot/quote-result.json
@@ -41,7 +43,7 @@ For consistency with other names, someone renames `premiumAnnual` to `annualPrem
 2. Rename `premiumAnnual` to `annualPremium` in both places: in the interface and in `getQuoteResult`.
 3. Run `npm run check`.
 
-Everything still compiles, the consumer included: its template names the field as text, so no compiler sees that the field has gone. The next quote schedule would print a blank where the annual premium should be.
+Everything still compiles, the consumer included: its template names the field as text, so the compiler does not check that the field still exists. The next quote schedule would print a blank where the annual premium should be.
 
 ## What the check prints
 
@@ -127,7 +129,7 @@ In a real system this step is one change for each consumer, made by or with that
    Failed: 1 removed and 0 changed. A consumer may still depend on them.
    ```
 
-A removal breaks any consumer that still reads the field, whatever its history. The check cannot know that every consumer has moved; the owner of the interface can, and approves the removal. The approval is recorded by taking a new snapshot in the same change, so that a reviewer sees the snapshot change beside the removal:
+A removal breaks any consumer that still reads the field, whatever its history. The check reads only the published type and the snapshot, so it cannot show whether every consumer has moved; the owner of the interface finds that out, and approves the removal. The approval is recorded by taking a new snapshot in the same change, so that a reviewer sees the snapshot change beside the removal:
 
 ```sh
 npm run snapshot && npm run check
@@ -143,14 +145,10 @@ Passed: the published interface matches the snapshot.
 
 To put the exercise back as it started, run `git restore src snapshot`.
 
-## What the check does not catch
+## What the check misses
 
 - A change that is valid against the type and wrong in meaning. If `premiumAnnual` kept its name and its type and started holding the monthly figure, the diff would pass. The interface's owner approves every change to a published interface, and the owner of each consumer reviews what the change means for them.
-- A consumer nobody knew about, such as one outside the repository. The diff protects whoever still reads a field; knowing who reads it is the job of the list of consumers, kept by the interface's owner.
+- A consumer unknown to the interface's owner, such as one outside the repository. The diff protects whoever still reads a field; knowing who reads it is the job of the list of consumers, kept by the interface's owner.
 - The consumer's side. A consumer test, in which Documents writes down what it reads from the quote result and Quoting runs those expectations against its real output, checks what this diff cannot.
 - The snapshot itself. Running `npm run snapshot` in the same change as a removal makes the check pass. That is how an approved removal goes through, and also how an unapproved one would. A reviewer has to notice the change to `snapshot/`.
 - Function signatures in detail. They are compared as text, so even a harmless change to `getQuoteResult`, such as a new optional parameter, fails the diff.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 6.

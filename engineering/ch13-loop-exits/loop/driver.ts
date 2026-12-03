@@ -100,7 +100,7 @@ function runLoop(scenario: Scenario): { exit: string; reason: string; rows: Row[
       const earlier = seen.get(key);
       if (earlier !== undefined) {
         row('not run', 'repetition');
-        return finish('stuck detection', `repetition: iteration ${i} left exactly the change iteration ${earlier} left; the evaluator was not run`);
+        return finish('stuck detection', `repetition: iteration ${i} left exactly the same change as iteration ${earlier}; the evaluator was not run`);
       }
       seen.set(key, i);
       const [command, ...args] = spec.evaluator.command;
@@ -138,8 +138,8 @@ for (const scenario of scenarios) {
   console.log(`  Hand-off: working copy against the start: ${outcome.state.join(', ') || 'no change'}; best attempt: ${outcome.best}; open questions: ${outcome.questions.join(' ') || 'none recorded'}\n`);
 }
 if (unexpected === 0) {
-  console.log(`Passed: each of the ${scenarios.length} scenarios took the exit its attempts were written to reach.`);
+  console.log(`Passed: each of the ${scenarios.length} scenarios took the exit expected for its attempts.`);
 } else {
-  console.log(`Failed: ${unexpected} of ${scenarios.length} scenarios took a different exit from the one their attempts were written to reach.`);
+  console.log(`Failed: ${unexpected} of ${scenarios.length} scenarios took a different exit from the one expected for their attempts.`);
   process.exit(1);
 }

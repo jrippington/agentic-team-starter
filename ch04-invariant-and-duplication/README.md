@@ -1,4 +1,6 @@
-# Invariant and duplication
+# Architecture, chapter 4: Invariant and duplication
+
+*Architecture for the Agentic Team*, Chapter 4.
 
 Two checks on a small policy record. A property-based test enforces the premium invariant: for each policy, the amount Policy records as owed equals the premium at binding plus every adjustment made since, each counted exactly once. A duplication check enforces the rule that the rounding rule has one home, in Money.
 
@@ -17,15 +19,13 @@ Two checks on a small policy record. A property-based test enforces the premium 
 
 Node.js 22 (22.12 or later) and npm.
 
-## Run the checks
+## Start
 
 ```sh
 npm install
 npm test
 npm run check
 ```
-
-## What you should see
 
 `npm test` runs ten tests, and they all pass. The last is the property:
 
@@ -133,13 +133,9 @@ Found 1 clones.
 
 Undo the change by deleting `src/amount-to-collect.ts`.
 
-## What the checks do not catch
+## What the checks miss
 
-- Whether the property states the real invariant. Any property that makes only one adjustment per policy passes with the planted bug, and so does any that works out the expected amount with the same code it is testing. The owner of the business rule, reading the sentence and the generators, is the one who can tell.
+- Whether the property states the real invariant. Any property that makes only one adjustment per policy passes with the planted bug, and so does any that works out the expected amount with the code under test. The owner of the business rule, reading the sentence and the generators, is the one who can tell.
 - A rule rewritten by hand. The duplication check finds copied tokens, not copied meaning: `Math.round(Number(amount) * 100)` in Payments would be a second home for the rounding rule, and the check would not see it.
 - A copy shorter than 30 tokens, or one changed in so many places that no run of 30 tokens survives.
 - An aggregate drawn too large or too small. You find out when changes start waiting on each other, or when the data stops agreeing.
-
-## In the book
-
-*Architecture for the Agentic Team*, Chapter 4.

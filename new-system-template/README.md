@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that each check can fail.
 
-A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow, and one deliberately bad change for each check that shows the check can fail.
+A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow and one deliberately bad change for each check, to show that the check can fail.
 
 Unlike the exercises in this repository, this folder is not about one rule. Copy it, replace the example module with your own, and write your system in it.
 
@@ -73,10 +73,10 @@ A check that fails prints `FAIL`, its name and what it found, and `npm run verif
 | `dependency-allowlist` | Every package that ships with the application, and every development tool, is on the allowlist with its reason | `checks/dependency-allowlist.json` |
 | `no-secrets` | No credential in the code, the tests, the checks or the records | `.secretlintrc.json` |
 | `performance-budgets` | Each path makes no more counted calls than its budget | `checks/budgets.json` |
-| `telemetry-contract` | Every event is of a listed type and carries its required fields and no field outside its list; every type says how long it is kept, and every field whether it identifies a person | `checks/telemetry-contract.json` |
+| `telemetry-contract` | Every event is of a listed type and has its required fields and no field outside its list; every type states how long its events are kept, and every field whether it identifies a person | `checks/telemetry-contract.json` |
 | `protected-paths` | A change to a protected path is not in the same change as code under `src/` | `checks/protected-paths.json` |
-| `waivers-expire` | Every waiver names its rule, exception, owner and expiry, and none has expired | `checks/waivers.json` |
-| `residual-judgement-register` | Every entry says what is not checked, why, who reviews it, in which review and when | `checks/residual-judgement-register.json` |
+| `waivers-expire` | Every waiver has its rule, exception, owner and expiry, and none has expired | `checks/waivers.json` |
+| `residual-judgement-register` | Every entry states what is not checked, why, who reviews it, in which review and when | `checks/residual-judgement-register.json` |
 
 The protected-paths check compares the change with its base: the commit in the environment variable `VERIFY_BASE`, or the last commit if that is not set. Before the first commit there is nothing to compare with, and it passes.
 
@@ -88,7 +88,7 @@ A check that has never failed may not be able to. `planted/` holds one bad chang
 npm run prove
 ```
 
-For each planted change, `npm run prove` copies the project to a temporary folder, makes it a Git repository, applies the change there, runs `npm run verify`, and prints what failed. It never changes your project. `npm run prove -- reach-in` runs one.
+For each planted change, `npm run prove` copies the project to a temporary folder, makes it a Git repository, applies the change there, runs `npm run verify` and prints what failed. It never changes your project. `npm run prove -- reach-in` runs one.
 
 | Planted change | The change | The check it fails |
 |---|---|---|
@@ -96,10 +96,10 @@ For each planted change, `npm run prove` copies the project to a temporary folde
 | `unlisted-package` | A package that is not on the allowlist, and brings in a second one, is added to the application's dependencies | `dependency-allowlist` |
 | `credential-in-code` | A key for a mail service is written into the code | `no-secrets` |
 | `over-budget` | With a budget of one save for adding a contact, set first in `rule.patch`, adding a contact saves it twice | `performance-budgets` |
-| `name-in-event` | The `contact.added` event carries the contact's name | `telemetry-contract` |
+| `name-in-event` | The `contact.added` event has the contact's name | `telemetry-contract` |
 | `rule-and-code-together` | The same field is added to the event and to the telemetry contract in one change | `protected-paths` |
 | `expired-waiver` | A waiver that expired on 30 June 2026 is still listed | `waivers-expire` |
-| `register-entry-without-reviewer` | A register entry names no reviewer | `residual-judgement-register` |
+| `register-entry-without-reviewer` | A register entry has no reviewer | `residual-judgement-register` |
 
 Each prints, for example:
 
@@ -125,22 +125,22 @@ name-in-event: The contact.added event carries the contact's name as well as its
 
 2. Run `npm install`, then `npm run verify` and `npm run prove`. Every check passes, and every planted change fails its check.
 3. Commit, so that the protected-paths check has a base to compare each later change with.
-4. Write the intent page, `intent-page.md`, for the system you are about to build.
-5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that name the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that needs them.
+4. Write the intent page, `intent-page.md`, for the system to be built.
+5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that mention the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that depends on them.
 6. Replace the secret scan's example pattern in `.secretlintrc.json` with the formats of your own credentials.
 7. Change the package name in `package.json`. The template's own files are under the MIT licence in `LICENSE`: keep that notice with them, and add your own licence for your own code.
 
-From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card, with the date on which the check was last seen red, and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
+From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card, with its "Last seen red" date, and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
 
 If the code already breaks the module-boundaries rule when you switch it on, list the violations in `checks/existing-violations.json` with `npx depcruise src --config checks/dependency-rules.cjs --output-type baseline --output-to checks/existing-violations.json`, and remove each line in the change that fixes it. The list may only shrink.
 
 ## What the checks miss
 
-Each rule card names what its check cannot see, and the register in `checks/residual-judgement-register.json` names who reviews it. Three are listed to start with: whether a module boundary is in the right place, whether each event field is marked correctly as identifying a person and kept no longer than the organisation is allowed to keep it, and whether a package on the allowlist is safe. More generally:
+Each rule card lists what its check cannot see, and the register in `checks/residual-judgement-register.json` lists who reviews it. Three are listed to start with: whether a module boundary is in the right place; whether each event field is marked correctly as identifying a person, and kept no longer than the organisation's permitted period; and whether a package on the allowlist is safe. More generally:
 
 - A check reads only the code and the files given to it. A dependency through a shared database table, a credential in a format not described by any pattern, or an event written on an untested path passes every check.
-- A budget counts calls. It does not measure time, and the calls of a path with no budget are not counted.
-- The checks run on every change only if continuous integration runs them and the repository does not let a change merge without them. Set that up in the repository host's settings.
+- A budget is a count of calls. It does not measure time, and the calls of a path with no budget are not counted.
+- The checks run on every change only if continuous integration runs them and the repository refuses to merge a change without them. Set that up in the repository host's settings.
 
 ## Licence
 

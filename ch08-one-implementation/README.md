@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 8.
 
-A small pricing sample with an interface that has one implementation and a factory with one product, and tests that pass whether those are there or not. This exercise works the other way round from the rest: no check settles the question, and the tests show why. Whether an abstraction's benefit justifies its extra code is a judgement, made in review.
+A small pricing sample with an interface that has one implementation and a factory with one product, and tests that pass whether those are there or not. This exercise works the other way round from the rest: the question is a reviewer's, and the tests show why no check can answer it. Whether an abstraction's benefit justifies its extra code is a judgement, made in review.
 
 ## What is here
 
@@ -84,7 +84,7 @@ The same three tests pass, and `npm test` exits with status 0:
       Tests  3 passed (3)
 ```
 
-They passed before the change and after it, as they should: they test the premium returned by `priceQuote`, and that is right both times. None of them tests whether the interface and the factory should exist. A tool can flag an interface with one implementation for a reviewer to look at, and the reviewer decides.
+They passed before the change and after it, which is correct: they test the premium returned by `priceQuote`, and that is right both times. None of them tests whether the interface and the factory should exist. A tool can flag an interface with one implementation for a reviewer to look at, and the reviewer decides.
 
 Put the files back with `git restore src`.
 
@@ -92,7 +92,7 @@ Put the files back with `git restore src`.
 
 1. Is there a second use now, not one imagined for later? Here there is one product, priced one way.
 2. If it is a guard, which invariant or trust boundary does it protect? A guard that protects neither only adds code.
-3. If it is a layer, what does it translate or protect? Any layer that does neither passes calls through, adds a step to every call, and hides the real one.
+3. If it is a layer, what does it translate or protect? Any layer that does neither passes calls through and adds a step to every call, hiding the real one.
 
 When a second implementation arrives, adding the interface takes minutes. Until then, everyone who reads the pricing code has to read the interface and the factory too, and gains nothing from them. Keep one where it is a real seam: where a test needs to put something in its place, or where it stands in front of an outside service.
 

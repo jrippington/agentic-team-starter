@@ -1,4 +1,4 @@
-# Q-12. A quote's summary shows the last day on which it can be accepted
+# Q-12. A quote's summary shows the last day for accepting it
 
 | Header | |
 |---|---|
@@ -10,7 +10,7 @@
 
 ## Intent
 
-A customer reading a quote's summary can see the last day on which they can accept it, so that nobody is surprised when a quote more than 30 days old is refused.
+A customer reading a quote's summary can see the last day for accepting it, so that nobody is surprised when a quote more than 30 days old is refused.
 
 ## Scope and out-of-bounds
 

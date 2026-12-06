@@ -1,6 +1,6 @@
 # Observed runs
 
-The runs described in this exercise's README, as they were recorded.
+The runs described in this exercise's README, in their recorded form.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@ The runs described in this exercise's README, as they were recorded.
 | Node.js | v22.23.1, with npm 10.9.8 |
 | Tools | Vitest 5.1.0 (with Vite 8.3.7) and TypeScript 6.0.3 |
 
-Each run names the change made to the exercise, as it is in the repository, before the command ran. The output is copied exactly, with two edits: ANSI colour codes are removed, and the absolute path of the repository on the recording machine is shown as `<repository>`. Timings and start times differ from run to run.
+Each run lists the change made to the repository's version of the exercise before the command ran. The output is copied exactly, with two edits: ANSI colour codes are removed, and the absolute path of the repository on the recording machine is shown as `<repository>`. Timings and start times differ from run to run.
 
 ## Run 1: the starting state
 
@@ -89,7 +89,7 @@ AssertionError: payment.recorded is missing required fields: expected [ 'policyI
 ## Run 3: what the check misses
 
 - Command: `npm test`
-- Change: In `src/payment-handler.ts`, the `payment.recorded` event's line changed to `policyId: payment.paymentReference,`, so the field is present and holds the wrong identifier.
+- Change: In `src/payment-handler.ts`, the `payment.recorded` event's line changed to `policyId: payment.paymentReference,`, so the field is present and has the wrong identifier.
 - Exit status: 0
 
 ```text

@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 4.
 
-Two checks on a small policy record. A property-based test enforces the premium invariant: for each policy, the amount Policy records as owed equals the premium at binding plus every adjustment made since, each counted exactly once. A duplication check enforces the rule that the rounding rule has one home, in Money.
+Two checks on a small policy record. A property-based test enforces the premium invariant: for each policy, the amount owed in Policy's record equals the premium at binding plus every adjustment made since, each counted exactly once. A duplication check enforces the rule that the rounding rule has one home, in Money.
 
 ## What is here
 
@@ -76,13 +76,13 @@ Counterexample: ["100.0000",[{"id":"ADJ-2","pence":-1},{"id":"ADJ-1","pence":0}]
 Shrunk 31 time(s)
 ```
 
-Further down, it gives the failed assertion:
+Further down, it prints the failed assertion:
 
 ```text
 Caused by: AssertionError: amount owed: expected '99.98' to be '99.99' // Object.is equality
 ```
 
-Read the counterexample in order: an unrounded premium of 100.0000; two adjustments, one of minus a penny and one of nothing; and no repeated deliveries. The invariant says the policy owes 99.99. Policy records 99.98, because the second adjustment counted the first one again. `npm test` exits with status 1.
+Read the counterexample in order: an unrounded premium of 100.0000; two adjustments, one of minus a penny and one of nothing; and no repeated deliveries. By the invariant, the policy owes 99.99. Policy records 99.98, because the code counted the first adjustment again in the second. `npm test` exits with status 1.
 
 Your seed will differ, and so may the details of the counterexample: plus a penny where this one has minus a penny, or the ids the other way round. Its shape will be the same, two adjustments with the first of one penny.
 
@@ -113,7 +113,7 @@ Payments needs the amount to collect. Instead of asking Policy, someone copies M
 2. Run `npm test`. All ten tests still pass: no test calls the copy.
 3. Run `npm run check`.
 
-Apart from its name and comment, the copy differs from `roundHalfEven` in one line, the one that decides whether to round up. The two agree on most amounts and part at an exact half. For 412.325, Money gives 412.32 and the copy gives 412.33, so Payments would collect a penny more than Policy records as owed.
+Apart from its name and comment, the copy differs from `roundHalfEven` in one line, the one that decides whether to round up. The two agree on most amounts and differ at an exact half. For 412.325, Money gives 412.32 and the copy gives 412.33, so Payments would collect a penny more than Policy records as owed.
 
 ## What the duplication check prints
 
@@ -136,6 +136,6 @@ Undo the change by deleting `src/amount-to-collect.ts`.
 ## What the checks miss
 
 - Whether the property states the real invariant. Any property that makes only one adjustment per policy passes with the planted bug, and so does any that works out the expected amount with the code under test. The owner of the business rule, reading the sentence and the generators, is the one who can tell.
-- A rule rewritten by hand. The duplication check finds copied tokens, not copied meaning: `Math.round(Number(amount) * 100)` in Payments would be a second home for the rounding rule, and the check would not see it.
+- A rule rewritten by hand. The duplication check finds copied tokens, not copied meaning: `Math.round(Number(amount) * 100)` in Payments would be a second home for the rounding rule, and the check would not detect it.
 - A copy shorter than 30 tokens, or one changed in so many places that no run of 30 tokens survives.
 - An aggregate drawn too large or too small. You find out when changes start waiting on each other, or when the data stops agreeing.

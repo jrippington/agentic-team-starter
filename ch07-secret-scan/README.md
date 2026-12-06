@@ -66,9 +66,9 @@ On your machine, the first line shows the full path of the log. The first line o
 {"level":"debug","message":"provider request","request":{"url":"https://provider.example/v1/captures","headers":{"authorization":"Bearer prov_live_FAKEFAKEFAKEFAKEFAKEFAKE"},"body":{"paymentReference":"pay_2001","amountPence":41233}}}
 ```
 
-secretlint masks what it reports. In version 13.1.0 it masks every value in the message, so the name of the pattern ("payment provider credential") is masked along with the credential. The rule's identifier, at the end of the line, names the rule that fired.
+secretlint masks what it reports. In version 13.1.0 it masks every value in the message, so the name of the pattern ("payment provider credential") is masked along with the credential. The rule's identifier, at the end of the line, identifies the rule that fired.
 
-The scan of `src/` finds nothing, because the source holds no credential, only a line that logs one. A scan of the code alone would have missed this change.
+The scan of `src/` finds nothing, because the source has no credential, only a line that logs one. A scan of the code alone would have missed this change.
 
 Undo the change with `git restore src/capture-payment.ts`, then run `npm test` again. The test writes a new log, and the scan passes.
 
@@ -76,5 +76,5 @@ Undo the change with `git restore src/capture-payment.ts`, then run `npm test` a
 
 - A secret in a form not described by any rule: a credential in another format, one split across two log fields or encoded, or a password chosen by a person.
 - A log not written by the tests. The scan reads only the logs written while the tests run. A debugging line on another path writes its secret in production, where this scan does not run.
-- What the code does with a secret. The scan matches strings that look like secrets, and nothing more; how the code handles a credential needs a security review by a named person.
+- What the code does with a secret. The scan matches strings that look like secrets, and nothing more; a named person must review how the code handles a credential.
 - Where a secret has already gone. A scan does not take back a log line that has been shipped. Any credential that has reached a real log has to be revoked and replaced.

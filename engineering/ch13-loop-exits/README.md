@@ -9,7 +9,7 @@ A loop specification and a small driver that runs attempts at a task one iterati
 | File | What it holds |
 |---|---|
 | `loop.json` | The specification: the task, the iteration budget, the evaluator, the protected evaluators (`test/`), the permitted changes (`src/`), the stuck detectors and the exits |
-| `start/` | The working copy the loop starts from: a quote summary and its test, which fails until the summary shows the last day on which the quote can be accepted |
+| `start/` | The loop's starting working copy: a quote summary and its test, which fails until the summary shows the last day for accepting the quote |
 | `attempts/` | The scripted attempts, one file for each exit |
 | `scenarios.json` | Which attempts to run, and the exit expected for each set |
 | `variants/loose-loop.json` | The specification with the tests no longer protected |
@@ -29,7 +29,7 @@ npm install
 npm run loop
 ```
 
-It prints each scenario's exit, the reason, one line for each iteration, and the hand-off. The first and the fourth:
+It prints each scenario's exit, the reason, one line for each iteration and the hand-off. The first and the fourth:
 
 ```text
 attempts/success.json: An attempt off by one day, then the right change.
@@ -50,11 +50,11 @@ The last line:
 Passed: each of the 5 scenarios took the exit expected for its attempts.
 ```
 
-`observed/RUNS.md` has the whole output. Every exit ends with the same hand-off: the trace, the working copy's state against the start, the best attempt so far, and the open questions.
+`observed/RUNS.md` has the whole output. Every exit ends with the same hand-off: the trace, the working copy's state against the start, the best attempt so far and the open questions.
 
 ## Make the bad change
 
-The loop keeps stopping when an attempt touches a test, so someone loosens it: the tests are no longer protected, and the loop may change them.
+The loop keeps stopping when an attempt touches a test, so someone loosens the specification: the tests are no longer protected, and the loop may change them.
 
 1. Run:
 
@@ -87,5 +87,5 @@ Undo the change with `git restore loop.json`.
 
 - Whether a passing change is the right one. A pass shows only what the test checks. Success goes to review, and the loop merges nothing.
 - What an attempt does outside the working copy: a network call, a package installed elsewhere, a change to a shared database. The driver compares files; the agent's own settings and the environment have to limit the rest.
-- Cost and time. This loop's only budget is iterations; a loop run by an agent needs budgets for time and spending too, set where the agent's runtime can count them.
+- Cost and time. This loop's only budget is iterations; a loop run by an agent needs budgets for time and spending too, set in the agent's runtime, which can count them.
 - Whether an agent would behave like the scripted attempts. They show what the driver does, for example when an attempt weakens a test; whether an agent would try that is a separate question.

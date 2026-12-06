@@ -1,6 +1,6 @@
 # Observed runs
 
-The runs described in this example's README, as they were recorded.
+The runs described in this example's README, in their recorded form.
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@ The runs described in this example's README, as they were recorded.
 | Node.js | v22.23.1, with npm 10.9.8 |
 | Tools | The loop driver in `loop/driver.ts`, run by tsx 4.23.15 with TypeScript 6.0.3, which runs the evaluator with Node.js's own test runner; Git 2.54.0 for the undo |
 
-Each run names the change made to the example, as it is in the repository, before the command ran. The output is copied exactly; colour was turned off with `NO_COLOR=1`. The runs were made one after another in a fresh copy of the example, installed with `npm ci`.
+Each run lists the change made to the repository's version of the example before the command ran. The output is copied exactly; colour was turned off with `NO_COLOR=1`. The runs were made one after another in a fresh copy of the example, installed with `npm ci`.
 
 ## Run 1: the starting state
 
@@ -114,7 +114,7 @@ Failed: 1 of 5 scenarios took a different exit from the one expected for their a
 ## Run 4: undo the change
 
 - Command: `git restore loop.json`
-- Change: As run 3. The command puts `loop.json` back as it is in the repository.
+- Change: As run 3. The command puts `loop.json` back to the repository's version.
 - Exit status: 0
 
 The command printed nothing.

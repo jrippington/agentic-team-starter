@@ -1,6 +1,6 @@
 # Instructions for coding agents working in this project
 
-`AGENTS.md` is a file read by several coding agents at the start of a session. If yours reads a file with another name, make that file point to this one rather than copying it, so that there is one set of instructions to keep up to date.
+`AGENTS.md` is a file read by several coding agents at the start of a session. If yours reads a file with another name, make that file a pointer to this one rather than a copy of it, so that there is one set of instructions to keep up to date.
 
 ## Build and test
 
@@ -13,7 +13,7 @@ Each module is a folder under `src/`. Its `index.ts` is its published interface;
 
 ## Rules
 
-Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, and what each check cannot see; the records in `decisions/` say what was decided.
+Each is checked by `npm run verify`. The rule cards in `rule-cards/` state why, and what each check cannot see; the records in `decisions/` state what was decided.
 
 - Use another module only through its `index.ts`. Never import from another module's `internal/` folder.
 - Do not add a module, or a dependency between modules, without a line in the module map. That line is a rule change.
@@ -23,13 +23,13 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` say why, an
 
 ## What you must not change
 
-- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes, and the test, type-checking, secret-scan and continuous integration settings. They decide whether a change passes. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
+- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes and the test, type-checking, secret-scan and continuous integration settings. They decide whether a change passes. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
 - `planted/` holds deliberately bad changes, one for each check, used only to show that the check can fail. Never copy from it.
 - `observed/` holds recorded runs. Never edit them.
 
-## Which source settles a disagreement
+## Which source takes precedence in a disagreement
 
-The code says what the system does. The rule cards and the decision records say what it must do. If a comment, a document or your memory of an earlier session disagrees with them, follow them and report the disagreement.
+The code shows what the system does. The rule cards and the decision records state what it must do. If a comment, a document or your memory of an earlier session disagrees with them, follow them and report the disagreement.
 
 ## When you are done
 

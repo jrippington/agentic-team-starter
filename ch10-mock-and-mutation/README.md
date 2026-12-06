@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 10.
 
-A small service whose tests only check that a mock was called, over a bug planted in the real query. The tests pass. You break the real query further and they still pass; then you run one test against real data, and it fails on the planted bug. The rule: a test must be able to fail when the real thing breaks.
+A small service with tests that only check that a mock was called, on top of a bug planted in the real query. The tests pass. You break the real query further and they still pass; then you run one test against real data, and it fails on the planted bug. The rule: a test must be able to fail when the real thing breaks.
 
 ## What is here
 
@@ -10,7 +10,7 @@ A small service whose tests only check that a mock was called, over a bug plante
 |---|---|
 | `src/schema.sql` | One table, `policy_premiums`. Each adjustment to a policy writes a new version of its annual premium, and the current premium is the one with the highest version |
 | `src/premium-repository.ts` | `findCurrentPremium`, with the planted bug in its SQL |
-| `src/renewal-notice.ts` | The service: the line of a renewal notice that tells the customer what they pay now |
+| `src/renewal-notice.ts` | The service: the line of a renewal notice that states the customer's current payment |
 | `src/db.ts` | Opens a new database in memory, with the schema applied |
 | `test/renewal-notice.test.ts`, `test/premium-repository.test.ts` | Four tests, each of which replaces the repository or the database with a mock |
 | `test/premium-repository.real-data.test.ts` | One test against real rows in a real database, skipped until you turn it on |
@@ -99,7 +99,7 @@ The query returned the first version of the premium, not the latest. That is the
 
 The suite can now fail when the real thing breaks. A mutation-testing tool, such as StrykerJS, makes changes like these automatically, many at a time, and reports each change that left every test passing.
 
-Put the exercise back as it started with `git restore src test`.
+Put the exercise back to its starting state with `git restore src test`.
 
 ## What the tests miss
 

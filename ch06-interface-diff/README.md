@@ -2,14 +2,14 @@
 
 *Architecture for the Agentic Team*, Chapter 6.
 
-Quoting publishes a quote result, and other modules read it, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed, or retyped one. Then the exercise makes the same rename safely, by expand and contract.
+Quoting publishes a quote result, and other modules read it, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed or retyped one. Then the same rename is made safely, by expand and contract.
 
 ## What is here
 
 | File | What it holds |
 |---|---|
 | `src/quote-result.ts` | The published interface: the `QuoteResult` type and `getQuoteResult` |
-| `src/quote-schedule.ts` | A consumer: Documents' quote schedule, whose template names its input fields as text |
+| `src/quote-schedule.ts` | A consumer: Documents' quote schedule, with a template that has its input fields' names as text |
 | `snapshot/quote-result.json` | The published interface at the last release: each exported name, and each member of each exported type, with its type |
 | `checks/interface-diff.ts` | The check, a short program on the TypeScript compiler API |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
@@ -43,11 +43,11 @@ For consistency with other names, someone renames `premiumAnnual` to `annualPrem
 2. Rename `premiumAnnual` to `annualPremium` in both places: in the interface and in `getQuoteResult`.
 3. Run `npm run check`.
 
-Everything still compiles, the consumer included: its template names the field as text, so the compiler does not check that the field still exists. The next quote schedule would print a blank where the annual premium should be.
+Everything still compiles, the consumer included: its template has the field's name as text, so the compiler does not check that the field still exists. The next quote schedule would print a blank where the annual premium should be.
 
 ## What the check prints
 
-The check names the field that went and the one that arrived, and exits with status 1:
+The check prints the removed field and the added one, and exits with status 1:
 
 ```text
 Interface diff: src/quote-result.ts against snapshot/quote-result.json
@@ -120,7 +120,7 @@ In a real system this step is one change for each consumer, made by or with that
    ```
 
 2. In `getQuoteResult`, delete the line `premiumAnnual: '412.33',`.
-3. Run `npm run check`. The check fails, as it should:
+3. Run `npm run check`. The check fails, which is correct:
 
    ```text
    Interface diff: src/quote-result.ts against snapshot/quote-result.json
@@ -129,7 +129,7 @@ In a real system this step is one change for each consumer, made by or with that
    Failed: 1 removed and 0 changed. A consumer may still depend on them.
    ```
 
-A removal breaks any consumer that still reads the field, whatever its history. The check reads only the published type and the snapshot, so it cannot show whether every consumer has moved; the owner of the interface finds that out, and approves the removal. The approval is recorded by taking a new snapshot in the same change, so that a reviewer sees the snapshot change beside the removal:
+A removal breaks any consumer that still reads the field, regardless of its history. The check reads only the published type and the snapshot, so it cannot show whether every consumer has moved; the owner of the interface finds that out, and approves the removal. The approval is recorded by taking a new snapshot in the same change, so that a reviewer sees the snapshot change beside the removal:
 
 ```sh
 npm run snapshot && npm run check
@@ -143,12 +143,12 @@ Recorded 7 entries from src/quote-result.ts in snapshot/quote-result.json.
 Passed: the published interface matches the snapshot.
 ```
 
-To put the exercise back as it started, run `git restore src snapshot`.
+To put the exercise back to its starting state, run `git restore src snapshot`.
 
 ## What the check misses
 
-- A change that is valid against the type and wrong in meaning. If `premiumAnnual` kept its name and its type and started holding the monthly figure, the diff would pass. The interface's owner approves every change to a published interface, and the owner of each consumer reviews what the change means for them.
-- A consumer unknown to the interface's owner, such as one outside the repository. The diff protects whoever still reads a field; knowing who reads it is the job of the list of consumers, kept by the interface's owner.
-- The consumer's side. A consumer test, in which Documents writes down what it reads from the quote result and Quoting runs those expectations against its real output, checks what this diff cannot.
-- The snapshot itself. Running `npm run snapshot` in the same change as a removal makes the check pass. That is how an approved removal goes through, and also how an unapproved one would. A reviewer has to notice the change to `snapshot/`.
+- A change that is valid against the type and wrong in meaning. If `premiumAnnual` kept its name and its type and started to contain the monthly figure, the diff would pass. The interface's owner approves every change to a published interface, and the owner of each consumer reviews what the change means for them.
+- A consumer unknown to the interface's owner, such as one outside the repository. The diff protects every current reader of a field; the interface's owner keeps the list of consumers that shows who reads it.
+- The consumer's side. A consumer test checks what this diff cannot: Documents writes down what it reads from the quote result, and Quoting runs those expectations against its real output.
+- The snapshot itself. With `npm run snapshot` run in the same change as a removal, the check passes. That is how an approved removal goes through, and also how an unapproved one would. A reviewer has to notice the change to `snapshot/`.
 - Function signatures in detail. They are compared as text, so even a harmless change to `getQuoteResult`, such as a new optional parameter, fails the diff.

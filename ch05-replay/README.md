@@ -40,7 +40,7 @@ All three tests pass:
 
 ## Make the bad change
 
-A first version of a handler often records a payment on every call. The provider delivers the same notification twice, as its documentation says it may.
+A first version of a handler often records a payment on every call. The provider delivers the same notification twice; its documentation states that it may.
 
 1. Open `src/notification-handler.ts`.
 2. Replace the body of `handleNotification`, from `return db.transaction(async (tx) => {` to the matching `});`, with:
@@ -65,11 +65,11 @@ The other two tests pass. The replay test fails with two payments where there sh
    → payments recorded: expected 2 to be 1 // Object.is equality
 ```
 
-The provider took the money once; the ledger records it as paid twice.
+The provider took the money once; the ledger shows the payment twice.
 
 ## Fix it: the key and its record in one transaction
 
-Run `git restore src/notification-handler.ts` to put back the handler as it is in the repository, or write it yourself from this description. It does three things, inside one transaction:
+Run `git restore src/notification-handler.ts` to put back the repository's handler, or write it yourself from this description. It does three things, inside one transaction:
 
 1. It inserts the notification identifier into `handled_notifications`. With `ON CONFLICT (notification_id) DO NOTHING RETURNING notification_id`, the insert returns a row only if the identifier is new.
 2. If no row comes back, the notification has been handled before. The handler returns `'duplicate'` and records nothing.
@@ -115,7 +115,7 @@ Run `git restore src/notification-handler.ts` to finish.
 
 ## What the check misses
 
-- Order. Any "failed" notice that arrives after the "succeeded" notice for the same payment is a different notification, with its own identifier, so this handler records both. Which one wins is a separate rule, and it needs an ordering test of its own.
-- Two deliveries at the same moment. PGlite gives the tests one connection, so they deliver one notification after another. The primary key on `handled_notifications` still lets only one of two simultaneous inserts succeed, but showing that needs a test with two connections to a full PostgreSQL server, with the order of the steps under the test's control.
+- Order. Any "failed" notice that arrives after the "succeeded" notice for the same payment is a different notification, with its own identifier, so this handler records both. Which one wins is a separate rule, with an ordering test of its own.
+- Two deliveries at the same moment. PGlite has one connection for the tests, so they deliver one notification after another. The primary key on `handled_notifications` still lets only one of two simultaneous inserts succeed, but to show that, a test must have two connections to a full PostgreSQL server, with the order of the steps under the test's control.
 - The choice of key. A key taken from the wrong field would pass all three tests: the payment reference, say, when one payment can have several notifications. Whether the provider's notification identifier really is the same on every delivery is a question for the provider's documentation, not for a test.
 - More generally, a clean run shows only that the deliveries written into the tests were handled correctly. Whoever reviews a change to an entry point like this one checks it against the rules for repeated and late arrivals.

@@ -53,20 +53,20 @@ The order of the lines can change from run to run.
 
 ## What the check prints
 
-The functional tests still pass: the payment is recorded correctly. The contract test fails, naming the event type and the missing field, and `npm test` exits with status 1:
+The functional tests still pass: the payment is recorded correctly. The contract test fails, printing the event type and the missing field, and `npm test` exits with status 1:
 
 ```text
  × test/telemetry-contract.test.ts > telemetry contract > payment.recorded carries its required fields 4ms
    → payment.recorded is missing required fields: expected [ 'policyId' ] to deeply equal []
 ```
 
-Without the policy identifier, whoever reads the log when a payment goes wrong cannot tell which policy it was for. No functional test checks the event's fields, so the rule needs a check of its own.
+Without the policy identifier, whoever reads the log when a payment goes wrong cannot tell which policy it was for. No functional test checks the event's fields, so a separate check is needed for the rule.
 
 Put the line back with `git restore src/payment-handler.ts`.
 
 ## What the check misses
 
-The check looks for each field; it does not look at what the field holds. Any field that is present and useless passes, whether it is empty or holds the wrong identifier. To see this:
+The check looks for each field; it does not look at what the field holds. Any field that is present and useless passes, whether it is empty or has the wrong identifier. To see this:
 
 1. In the `payment.recorded` event, change the line `policyId: payment.policyId,` to:
 
@@ -74,7 +74,7 @@ The check looks for each field; it does not look at what the field holds. Any fi
          policyId: payment.paymentReference,
    ```
 
-2. Run `npm test`. All four tests pass, although every `payment.recorded` event now carries the payment's own reference where the policy should be.
+2. Run `npm test`. All four tests pass, although every `payment.recorded` event now has the payment's own reference in place of the policy's.
 3. Run `git restore src/payment-handler.ts`.
 
 The check also misses any event type that is not in `required-event-fields.json`, and any code path that emits an event and is not reached by the test's two notifications. Review covers these: whoever reviews a change that adds or alters an event type checks the list and the values, and someone traces one real payment from start to finish from time to time.

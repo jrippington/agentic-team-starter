@@ -2,14 +2,14 @@
 
 *Engineering the Agentic Team*, Chapter 8.
 
-A small question set, each question with its verified source, put to lexical search over a small codebase, and scored by type of question, with and without a glossary entry. Lexical search finds text by matching terms, as `grep` does; this one weights a term by how few files it appears in, as search engines do. It cannot match a word used by neither the question nor the code.
+A small question set, each question with its verified source, put to lexical search over a small codebase, and scored by type of question, with and without a glossary entry. Lexical search finds text by matching terms, like `grep`; this one gives more weight to a term found in fewer files, like search engines. It cannot match a word used by neither the question nor the code.
 
 ## What is here
 
 | File | What it holds |
 |---|---|
-| `codebase/` | A small quoting system. The business says a quote expires; the code says it goes stale |
-| `questions.json` | Eight questions in five types, worded as someone would ask them, and how many results a person would inspect (3), fixed before any run |
+| `codebase/` | A small quoting system. The business's word is "expires"; the code's is "stale" |
+| `questions.json` | Eight questions in five types, in the words of someone asking, and how many results a person would inspect (3), fixed before any run |
 | `answers.json` | The verified source for each question, kept apart from the questions so that nobody tuning a search can change what counts as the right answer |
 | `glossary.json` | One entry, mapping the business's "expiry" to the code's "stale" and "fresh" |
 | `variants/glossary-without-expiry.json` | The glossary with that entry removed |
@@ -52,11 +52,11 @@ What changed recently in V       0 of 1                        0 of 1
 All questions                    6 of 8                        7 of 8
 ```
 
-Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file says "expiry", and the files that say "quote" most often are not the one that decides. With the glossary's code terms added, the file that decides, `src/quoting/freshness.ts`, comes third, behind two that use it. Q08 misses either way, and should: what changed recently is answered by the repository's history, and the search covers only the files. The benchmark keeps the question so that the gap stays visible.
+Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file has the word "expiry", and the files with "quote" most often are not the one with the rule. With the glossary's code terms added, the file with the rule, `src/quoting/freshness.ts`, comes third, behind two that use it. Q08 misses either way, and should: what changed recently is answered by the repository's history, and the search covers only the files. The benchmark keeps the question so that the gap stays visible.
 
 ## Make the bad change
 
-Someone tidies the glossary and removes the entry, since no file in the code says "expiry".
+Someone tidies the glossary and removes the entry, since no file in the code has the word "expiry".
 
 1. Run:
 

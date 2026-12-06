@@ -2,7 +2,7 @@
   "name": "ch10-mock-and-mutation",
   "version": "1.0.0",
   "private": true,
-  "description": "A small service whose tests only check that a mock was called, over a bug planted in the real query.",
+  "description": "A small service with tests that only check that a mock was called, on top of a bug planted in the real query.",
   "license": "MIT",
   "type": "module",
   "engines": {

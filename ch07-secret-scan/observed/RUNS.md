@@ -1,15 +1,15 @@
 # Observed runs
 
-The runs described in this exercise's README, as they were recorded.
+The runs described in this exercise's README, in their recorded form.
 
 | | |
 |---|---|
 | Date | 10 November 2026 |
 | Operating system | Darwin 27.0.0 (from `uname -sr`) |
 | Node.js | v22.23.1, with npm 10.9.8 |
-| Tools | Vitest 5.1.0 (with Vite 8.3.7), secretlint 13.1.0 with `@secretlint/secretlint-rule-preset-recommend` 13.1.0 and `@secretlint/secretlint-rule-pattern` 13.1.0, and TypeScript 6.0.3 |
+| Tools | Vitest 5.1.0 (with Vite 8.3.7), secretlint 13.1.0 with `@secretlint/secretlint-rule-preset-recommend` 13.1.0 and `@secretlint/secretlint-rule-pattern` 13.1.0 and TypeScript 6.0.3 |
 
-Each run names the change made to the exercise, as it is in the repository, before the command ran. The output is copied exactly, with two edits: ANSI colour codes are removed, and the absolute path of the repository on the recording machine is shown as `<repository>`. Timings and start times differ from run to run.
+Each run lists the change made to the repository's version of the exercise before the command ran. The output is copied exactly, with two edits: ANSI colour codes are removed, and the absolute path of the repository on the recording machine is shown as `<repository>`. Timings and start times differ from run to run.
 
 ## Run 1: the starting state
 

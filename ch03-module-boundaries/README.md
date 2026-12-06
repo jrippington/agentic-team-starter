@@ -53,11 +53,11 @@ The task is to show the indicative annual premium on the quote summary. The shor
 3. In `buildQuoteSummary`, change `priceQuote(` to `calculatePremium(`.
 4. Run `npm run check`.
 
-The code still compiles, and the summary still shows a premium. It is the wrong one: the figure before Policy's rounding, not the premium at which Policy would bind the quote.
+The code still compiles, and the summary still shows a premium. It is the wrong one: the figure before Policy's rounding, not Policy's binding premium for the quote.
 
 ## What the check prints
 
-The check names the rule, the importing file and the imported internal file, and exits with status 1:
+The check prints the rule, the importing file and the imported internal file, and exits with status 1:
 
 ```text
   error no-reach-in: src/quoting/internal/summary-builder.ts → src/policy/internal/premium-calculator.ts
@@ -111,8 +111,8 @@ Undo the change with `git restore src/policy/index.ts`.
 
 ## What the check misses
 
-- Whether a boundary is in the right place. The rule enforces the boundaries as you drew them; a design review by someone who knows the domain decides whether they are drawn well.
+- Whether a boundary is in the right place. The rule enforces the boundaries in their drawn form; in a design review, someone who knows the domain decides whether they are drawn well.
 - Which module may depend on which. This rule checks how one module imports another, not whether it may: Policy importing Documents through its `index.ts` would pass, because it makes no cycle. A complete boundary rule also lists, for each module, which modules it may use. Here, Policy should use neither of the others.
-- Whether two things belong together. No tool can tell from the code that two pieces of it change together. A change history can suggest it, and a person decides.
+- Whether two things belong together. No tool can tell from the code that two pieces of it change together. A change history can be evidence of it, and a person decides.
 - The same dependency made another way: by copying the internal code instead of importing it, by reading another module's tables in the database, or by loading a module by name while the program runs.
-- A published interface that hands out internals under another name.
+- A published interface that exposes internals under another name.

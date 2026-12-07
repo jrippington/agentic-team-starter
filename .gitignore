@@ -8,3 +8,6 @@ pgdata/
 
 # Logs that tests write
 logs/
+
+# macOS folder settings
+.DS_Store

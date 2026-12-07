@@ -23,7 +23,7 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` state why, 
 
 ## What you must not change
 
-- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes and the test, type-checking, secret-scan and continuous integration settings. They decide whether a change passes. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
+- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes and the test, type-checking, secret-scan and continuous integration settings. These are the files used to judge a change. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
 - `planted/` holds deliberately bad changes, one for each check, used only to show that the check can fail. Never copy from it.
 - `observed/` holds recorded runs. Never edit them.
 

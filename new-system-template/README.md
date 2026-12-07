@@ -25,7 +25,7 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 | `checks/residual-judgement-register.json` | What no check covers, who reviews it, and when |
 | `checks/verify.ts` | The verification command |
 | `checks/prove.ts` | Applies each planted change to a copy and shows which check it fails |
-| `planted/` | One planted bad change for each check, with the check that should fail it |
+| `planted/` | Eight planted bad changes, each with the check that should fail it |
 | `decisions/` | Decision records: `blank.md` to copy, and `0001-modules-and-allowed-dependencies.md`, filled |
 | `rule-cards/` | Rule cards: `blank.md` to copy, and `module-boundaries.md`, filled |
 | `intent-page.md` | A blank intent page, with the eight steps |

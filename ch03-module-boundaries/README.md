@@ -57,7 +57,7 @@ The code still compiles, and the summary still shows a premium. It is the wrong 
 
 ## What the check prints
 
-The check prints the rule, the importing file and the imported internal file, and exits with status 1:
+The check prints the rule, the importing file, and the imported internal file, and exits with status 1:
 
 ```text
   error no-reach-in: src/quoting/internal/summary-builder.ts → src/policy/internal/premium-calculator.ts

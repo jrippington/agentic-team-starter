@@ -7,7 +7,7 @@ The runs described in this template's README, in their recorded form.
 | Date | 2 December 2026 |
 | Operating system | Darwin 27.0.0 (from `uname -sr`) |
 | Node.js | v22.23.1, with npm 10.9.8 |
-| Tools | TypeScript 6.0.3, Vitest 5.1.0 (with Vite 8.3.7), dependency-cruiser 18.7.2, secretlint 13.1.0 with `@secretlint/secretlint-rule-preset-recommend` 13.1.0 and `@secretlint/secretlint-rule-pattern` 13.1.0 and tsx 4.23.15 |
+| Tools | TypeScript 6.0.3, Vitest 5.1.0 (with Vite 8.3.7), dependency-cruiser 18.7.2, secretlint 13.1.0 with `@secretlint/secretlint-rule-preset-recommend` 13.1.0 and `@secretlint/secretlint-rule-pattern` 13.1.0, and tsx 4.23.15 |
 
 Both runs were made on the repository's version of the template, committed, with no change. The output is copied exactly. It has no local path: `npm run prove` itself prints the path of each temporary copy as `<copy>`, and both commands were run with colour turned off.
 

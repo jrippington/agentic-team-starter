@@ -4,8 +4,8 @@ The architectural decisions for this system, one line each, written down before 
 
 1. **Name the business capabilities**: what the business does, in its own words, not the code's.
 2. **For each fact that matters enough to argue about, write down which part of the system writes it.**
-3. **List everything that happens in time**: notifications from outside systems, retries, scheduled jobs and anything that can arrive twice or late.
-4. **List the promises**: interfaces called by other code, schemas, events and anything else with dependants outside the part.
+3. **List everything that happens in time**: notifications from outside systems, retries, scheduled jobs, and anything that can arrive twice or late.
+4. **List the promises**: interfaces called by other code, schemas, events, and anything else with dependants outside the part.
 5. **Write what you would need to see at three in the morning**, when something has gone wrong in production and you have been called to fix it, to know what happened.
 6. **Write down who is allowed to do what, and where the code checks it.**
 7. **Name the paths that must stay fast or cheap, and what each may cost.**

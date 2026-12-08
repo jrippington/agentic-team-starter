@@ -1,4 +1,4 @@
-# 0001. Modules, their published interfaces and the module map
+# 0001. Modules, their published interfaces, and the module map
 
 Status: accepted, 13 November 2026, by the architecture owner.
 
@@ -13,7 +13,7 @@ Each module is a folder under `src/`. Its `index.ts` is its published interface,
 ## Alternatives considered
 
 - **Review alone.** A reviewer would have to spot every import that reaches past a published interface, in every change, and the first missed import would become the example for the next one.
-- **A package for each module.** With each module built and versioned as a package of its own, every boundary would be a package boundary. That means a build, a version and a release for each module, unnecessary for one application while its modules are released together.
+- **A package for each module.** With each module built and versioned as a package of its own, every boundary would be a package boundary. That means a build, a version, and a release for each module, unnecessary for one application while its modules are released together.
 
 ## Consequences
 
@@ -21,7 +21,7 @@ A new module may depend on nothing until the module map has a line for it, and a
 
 ## Where it sits on the reversal scale
 
-Only this code. The module map, the rule and the check are files in this repository, and no program outside it reads them.
+Only this code. The module map, the rule, and the check are files in this repository, and no program outside it reads them.
 
 ## What would undo it
 

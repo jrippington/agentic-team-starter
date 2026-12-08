@@ -38,7 +38,7 @@ Each run lists the change made to the repository's version of the exercise befor
 ## Run 2: after removing the interface and the factory
 
 - Command: `npm test`
-- Change: In `src/pricing.ts`, `PricingStrategy`, `StandardPricingStrategy` and `createPricingStrategy` replaced by one function, `pricePremium`; in `src/quote.ts`, `priceQuote` changed to call it.
+- Change: In `src/pricing.ts`, `PricingStrategy`, `StandardPricingStrategy`, and `createPricingStrategy` replaced by one function, `pricePremium`; in `src/quote.ts`, `priceQuote` changed to call it.
 - Exit status: 0
 
 ```text

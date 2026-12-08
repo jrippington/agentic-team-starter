@@ -7,7 +7,7 @@ The runs described in this exercise's README, in their recorded form.
 | Date | 10 November 2026 |
 | Operating system | Darwin 27.0.0 (from `uname -sr`) |
 | Node.js | v22.23.1, with npm 10.9.8 |
-| Tools | Vitest 5.1.0 (with Vite 8.3.7), fast-check 4.10.2, jscpd 5.4.3 and TypeScript 6.0.3 |
+| Tools | Vitest 5.1.0 (with Vite 8.3.7), fast-check 4.10.2, jscpd 5.4.3, and TypeScript 6.0.3 |
 
 Each run lists the change made to the repository's version of the exercise before the command ran. The output is copied exactly, with two edits: ANSI colour codes are removed, and the absolute path of the repository on the recording machine is shown as `<repository>`. Timings and start times differ from run to run, and so do fast-check's seed and its shrunk counterexample.
 

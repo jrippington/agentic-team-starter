@@ -14,7 +14,7 @@ A payment handler that logs, and a secret scan over the code and over the log wr
 | `.secretlintrc.json` | The scan's rules |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
 
-`npm test` runs the test, then the scan over `src/`, `test/` and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files ignored by Git, and the repository ignores `logs/`.
+`npm test` runs the test, then the scan over `src/`, `test/`, and `logs/`. The stand-in credential is plainly fake, and the test puts it together while it runs, so it is never written in the source. The scan is given `--no-gitignore` because secretlint skips files ignored by Git, and the repository ignores `logs/`.
 
 ## What you need
 

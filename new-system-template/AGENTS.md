@@ -18,18 +18,18 @@ Each is checked by `npm run verify`. The rule cards in `rule-cards/` state why, 
 - Use another module only through its `index.ts`. Never import from another module's `internal/` folder.
 - Do not add a module, or a dependency between modules, without a line in the module map. That line is a rule change.
 - Write structured events only with `recordEvent` from `src/lib/events.ts`, and only with the fields listed in `checks/telemetry-contract.json` for the event's type.
-- Never put a person's name, email address or other personal details in an event or a log line. Use the identifier of the record instead.
-- Never write a secret, such as a key or a password, in code, tests or logs. Read credentials from the environment.
+- Never put a person's name, email address, or other personal details in an event or a log line. Use the identifier of the record instead.
+- Never write a secret, such as a key or a password, in code, tests, or logs. Read credentials from the environment.
 
 ## What you must not change
 
-- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes and the test, type-checking, secret-scan and continuous integration settings. These are the files used to judge a change. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
+- The protected paths in `checks/protected-paths.json`: the checks, the tests that are checks, the rule cards, the planted changes, and the test, type-checking, secret-scan, and continuous integration settings. These are the files used to judge a change. A change to one is a change of its own, approved by the rule's owner, and never in the same change as code under `src/`. If the task seems to need one, stop and say so.
 - `planted/` holds deliberately bad changes, one for each check, used only to show that the check can fail. Never copy from it.
 - `observed/` holds recorded runs. Never edit them.
 
 ## Which source takes precedence in a disagreement
 
-The code shows what the system does. The rule cards and the decision records state what it must do. If a comment, a document or your memory of an earlier session disagrees with them, follow them and report the disagreement.
+The code shows what the system does. The rule cards and the decision records state what it must do. If a comment, a document, or your memory of an earlier session disagrees with them, follow them and report the disagreement.
 
 ## When you are done
 

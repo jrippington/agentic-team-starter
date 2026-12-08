@@ -1,8 +1,8 @@
 # The starter repository
 
-This repository goes with *Architecture for the Agentic Team* and *Engineering the Agentic Team*. It holds nine small exercises for the Architecture book, three small examples for the Engineering book and a template for starting a new system with the Architecture book's checks switched on from the first change. Each exercise shows one architectural rule and the check that enforces it. You run the check and see it pass, make the bad change described on the exercise's page, and read what the check prints. Then you read what the check misses: every check misses some faults, and each page lists the faults that pass its check. Each example shows one of the Engineering book's methods at work in the same way.
+This repository goes with *Architecture for the Agentic Team* and *Engineering the Agentic Team*. It holds nine small exercises for the Architecture book, three small examples for the Engineering book, and a template for starting a new system with the Architecture book's checks switched on from the first change. Each exercise shows one architectural rule and the check that enforces it. You run the check and see it pass, make the bad change described on the exercise's page, and read what the check prints. Then you read what the check misses: every check misses some faults, and each page lists the faults that pass its check. Each example shows one of the Engineering book's methods at work in the same way.
 
-The exercises are written in TypeScript and run on Node.js, and you do not need to know TypeScript to run them. The code's names come from a small insurance system with four modules: Quoting, Policy, Payments and Documents. None of the folders needs a database server: the two that use PostgreSQL run PGlite, a build of PostgreSQL that runs inside Node.
+The exercises are written in TypeScript and run on Node.js, and you do not need to know TypeScript to run them. The code's names come from a small insurance system with four modules: Quoting, Policy, Payments, and Documents. None of the folders needs a database server: the two that use PostgreSQL run PGlite, a build of PostgreSQL that runs inside Node.
 
 ## Get started
 
@@ -38,7 +38,7 @@ Every exercise's `README.md` has the same sections, in this order.
 | What the check prints | The check's output after the change, and how to undo the change. For an edited file, `git restore <file>` in the folder puts it back |
 | What the check misses | The faults that pass the check, and the review that covers each |
 
-Some pages have more sections after the bad change: a fix to make, a half fix that passes one test and fails another or a second bad change. The Engineering examples follow the same order; in two of them, a benchmark or a loop driver takes the place of the check.
+Some pages have more sections after the bad change: a fix to make, a half fix that passes one test and fails another, or a second bad change. The Engineering examples follow the same order; in two of them, a benchmark or a loop driver takes the place of the check.
 
 ## The exercises
 
@@ -70,7 +70,7 @@ For *Engineering the Agentic Team*, in `engineering/`, one folder for each. They
 
 `new-system-template/` is a small project to copy when you start a new system, with the architectural rules of *Architecture for the Agentic Team* checked from the first change. It holds:
 
-- one example module, and the files that state each rule: the module map, the dependency allowlist, the secret scan's rules, a telemetry contract, budgets, protected paths, waivers and the residual judgement register;
+- one example module, and the files that state each rule: the module map, the dependency allowlist, the secret scan's rules, a telemetry contract, budgets, protected paths, waivers, and the residual judgement register;
 - one verification command that runs every check, and a continuous integration workflow that runs it on every change;
 - a blank decision record and a blank rule card, each beside a filled one, a blank intent page, and an instruction file for coding agents;
 - one deliberately bad change for each check, and a command that shows each check failing on the bad change for it.
@@ -92,11 +92,11 @@ Its README describes how to start a project from it.
 
 ## Each folder stands alone
 
-No exercise, example or template uses the code of another, or builds on another's result. Each folder has its own dependencies, pinned to exact versions in its `package.json` and `package-lock.json`, and a folder copied somewhere else still runs.
+No exercise, example, or template uses the code of another, or builds on another's result. Each folder has its own dependencies, pinned to exact versions in its `package.json` and `package-lock.json`, and a folder copied somewhere else still runs.
 
 ## Recorded runs
 
-Each folder keeps a record of each run described in its README, in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date and the output. Your timings will differ, and so will anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was printed, and under which versions.
+Each folder keeps a record of each run described in its README, in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date, and the output. Your timings will differ, and so will anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was printed, and under which versions.
 
 The workflow in `.github/workflows/exercises.yml` installs every folder and runs its command on each push to `main`, so that the starting state of each one is known to pass.
 

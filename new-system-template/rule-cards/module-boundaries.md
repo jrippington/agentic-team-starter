@@ -16,5 +16,5 @@ Checks in `npm run verify`: `module-boundaries`.
 | Its decision record | [`decisions/0001-modules-and-allowed-dependencies.md`](../decisions/0001-modules-and-allowed-dependencies.md) |
 | Its review date | Six months after the project starts; write the date here |
 | Where it runs | `npm run verify`, on the developer's machine and in continuous integration on every change |
-| What evidence it produces | Each violation, with the rule's name, the importing file and the imported file |
+| What evidence it produces | Each violation, with the rule's name, the importing file, and the imported file |
 | What it costs | About half a second, on the machine named in `observed/RUNS.md` |

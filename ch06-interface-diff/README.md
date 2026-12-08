@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 6.
 
-Quoting publishes a quote result, and other modules read it, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed or retyped one. Then the same rename is made safely, by expand and contract.
+Quoting publishes a quote result, and other modules read it, Documents among them. This exercise compares the published type with a snapshot of it taken at the last release. The rule: a published interface changes only by addition. The diff accepts any added field and refuses any removed, renamed, or retyped one. Then the same rename is made safely, by expand and contract.
 
 ## What is here
 

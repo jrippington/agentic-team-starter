@@ -45,7 +45,7 @@ Recovery procedure: the change is one commit with no data change; revert it.
 
 ## Checkpoints
 
-None before review: the change is small, stays inside one module and is undone by reverting one commit. If the change seems to need a file out of bounds, stop and ask the owner of Quoting.
+None before review: the change is small, stays inside one module, and is undone by reverting one commit. If the change seems to need a file out of bounds, stop and ask the owner of Quoting.
 
 ## Deliverables
 

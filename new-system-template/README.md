@@ -2,7 +2,7 @@
 
 *Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that each check can fail.
 
-A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow and one deliberately bad change for each check, to show that the check can fail.
+A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow, and one deliberately bad change for each check, to show that the check can fail.
 
 Unlike the exercises in this repository, this folder is not about one rule. Copy it, replace the example module with your own, and write your system in it.
 
@@ -35,7 +35,7 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 
 ## What you need
 
-Node.js 22 (22.12 or later), npm and Git.
+Node.js 22 (22.12 or later), npm, and Git.
 
 ## Start
 
@@ -61,7 +61,7 @@ PASS  residual-judgement-register
 All 10 checks passed.
 ```
 
-A check that fails prints `FAIL`, its name and what it found, and `npm run verify` exits with status 1.
+A check that fails prints `FAIL`, its name, and what it found, and `npm run verify` exits with status 1.
 
 ## The checks
 
@@ -71,12 +71,12 @@ A check that fails prints `FAIL`, its name and what it found, and `npm run verif
 | `tests` | The functional tests pass | `test/*.test.ts` |
 | `module-boundaries` | A module is used only through its `index.ts`, and only by the modules allowed in the map; `src/lib/` uses no module; there are no cycles | `checks/module-map.json`, `checks/dependency-rules.cjs` |
 | `dependency-allowlist` | Every package that ships with the application, and every development tool, is on the allowlist with its reason | `checks/dependency-allowlist.json` |
-| `no-secrets` | No credential in the code, the tests, the checks or the records | `.secretlintrc.json` |
+| `no-secrets` | No credential in the code, the tests, the checks, or the records | `.secretlintrc.json` |
 | `performance-budgets` | Each path makes no more counted calls than its budget | `checks/budgets.json` |
 | `telemetry-contract` | Every event is of a listed type and has its required fields and no field outside its list; every type states how long its events are kept, and every field whether it identifies a person | `checks/telemetry-contract.json` |
 | `protected-paths` | A change to a protected path is not in the same change as code under `src/` | `checks/protected-paths.json` |
-| `waivers-expire` | Every waiver has its rule, exception, owner and expiry, and none has expired | `checks/waivers.json` |
-| `residual-judgement-register` | Every entry states what is not checked, why, who reviews it, in which review and when | `checks/residual-judgement-register.json` |
+| `waivers-expire` | Every waiver has its rule, exception, owner, and expiry, and none has expired | `checks/waivers.json` |
+| `residual-judgement-register` | Every entry states what is not checked, why, who reviews it, in which review, and when | `checks/residual-judgement-register.json` |
 
 The protected-paths check compares the change with its base: the commit in the environment variable `VERIFY_BASE`, or the last commit if that is not set. Before the first commit there is nothing to compare with, and it passes.
 
@@ -88,7 +88,7 @@ A check that has never failed may not be able to. `planted/` holds one bad chang
 npm run prove
 ```
 
-For each planted change, `npm run prove` copies the project to a temporary folder, makes it a Git repository, applies the change there, runs `npm run verify` and prints what failed. It never changes your project. `npm run prove -- reach-in` runs one.
+For each planted change, `npm run prove` copies the project to a temporary folder, makes it a Git repository, applies the change there, runs `npm run verify`, and prints what failed. It never changes your project. `npm run prove -- reach-in` runs one.
 
 | Planted change | The change | The check it fails |
 |---|---|---|
@@ -126,7 +126,7 @@ name-in-event: The contact.added event carries the contact's name as well as its
 2. Run `npm install`, then `npm run verify` and `npm run prove`. Every check passes, and every planted change fails its check.
 3. Commit, so that the protected-paths check has a base to compare each later change with.
 4. Write the intent page, `intent-page.md`, for the system to be built.
-5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts` and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that mention the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that depends on them.
+5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts`, and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that mention the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that depends on them.
 6. Replace the secret scan's example pattern in `.secretlintrc.json` with the formats of your own credentials.
 7. Change the package name in `package.json`. The template's own files are under the MIT licence in `LICENSE`: keep that notice with them, and add your own licence for your own code.
 

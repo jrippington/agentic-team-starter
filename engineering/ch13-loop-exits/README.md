@@ -2,13 +2,13 @@
 
 *Engineering the Agentic Team*, Chapter 13.
 
-A loop specification and a small driver that runs attempts at a task one iteration at a time, runs the evaluator itself, and stops at one of five exits: success, budget exhaustion, stuck detection, boundary hit or external abort. Here the attempts are scripted, one set written to reach each exit, so that every exit can be seen. An agent's attempt command would take their place.
+A loop specification and a small driver that runs attempts at a task one iteration at a time, runs the evaluator itself, and stops at one of five exits: success, budget exhaustion, stuck detection, boundary hit, or external abort. Here the attempts are scripted, one set written to reach each exit, so that every exit can be seen. An agent's attempt command would take their place.
 
 ## What is here
 
 | File | What it holds |
 |---|---|
-| `loop.json` | The specification: the task, the iteration budget, the evaluator, the protected evaluators (`test/`), the permitted changes (`src/`), the stuck detectors and the exits |
+| `loop.json` | The specification: the task, the iteration budget, the evaluator, the protected evaluators (`test/`), the permitted changes (`src/`), the stuck detectors, and the exits |
 | `start/` | The loop's starting working copy: a quote summary and its test, which fails until the summary shows the last day for accepting the quote |
 | `attempts/` | The scripted attempts, one file for each exit |
 | `scenarios.json` | Which attempts to run, and the exit expected for each set |
@@ -29,7 +29,7 @@ npm install
 npm run loop
 ```
 
-It prints each scenario's exit, the reason, one line for each iteration and the hand-off. The first and the fourth:
+It prints each scenario's exit, the reason, one line for each iteration, and the hand-off. The first and the fourth:
 
 ```text
 attempts/success.json: An attempt off by one day, then the right change.
@@ -50,7 +50,7 @@ The last line:
 Passed: each of the 5 scenarios took the exit expected for its attempts.
 ```
 
-`observed/RUNS.md` has the whole output. Every exit ends with the same hand-off: the trace, the working copy's state against the start, the best attempt so far and the open questions.
+`observed/RUNS.md` has the whole output. Every exit ends with the same hand-off: the trace, the working copy's state against the start, the best attempt so far, and the open questions.
 
 ## Make the bad change
 

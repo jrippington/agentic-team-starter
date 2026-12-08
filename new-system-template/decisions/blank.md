@@ -4,7 +4,7 @@ Status: proposed, or accepted with the date and who accepted it, or replaced by 
 
 ## Context
 
-Why a decision was necessary: the problem, the constraints and what was known when it was made.
+Why a decision was necessary: the problem, the constraints, and what was known when it was made.
 
 ## Decision
 
@@ -20,7 +20,7 @@ What becomes easier with the decision and what becomes harder. What it now misse
 
 ## Where it sits on the reversal scale
 
-What would have to change to undo it: only this code, other modules, data already written, code outside your control or people's understanding of the system.
+What would have to change to undo it: only this code, other modules, data already written, code outside your control, or people's understanding of the system.
 
 ## What would undo it
 

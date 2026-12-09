@@ -20,7 +20,7 @@ The database is PGlite, PostgreSQL compiled to WebAssembly, which runs inside No
 
 ## What you need
 
-Node.js 22 (22.12 or later) and npm.
+Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git, for the `git restore` command that puts a file back after you change it.
 
 ## Start
 
@@ -41,6 +41,8 @@ Four tests pass and one is skipped:
  Test Files  2 passed | 1 skipped (3)
       Tests  4 passed | 1 skipped (5)
 ```
+
+The order of the lines can change from run to run.
 
 ## Make the bad change: break the real query
 

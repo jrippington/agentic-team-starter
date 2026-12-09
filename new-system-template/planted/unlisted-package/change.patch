@@ -2,8 +2,7 @@ diff --git a/package-lock.json b/package-lock.json
 index 4e941fd..87024ac 100644
 --- a/package-lock.json
 +++ b/package-lock.json
-@@ -8,6 +8,9 @@
-       "name": "new-system-template",
+@@ -9,5 +9,8 @@
        "version": "1.0.0",
        "license": "MIT",
 +      "dependencies": {

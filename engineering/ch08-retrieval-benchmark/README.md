@@ -18,7 +18,7 @@ A small question set, each question with its verified source, put to lexical sea
 
 ## What you need
 
-Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git for the undo.
+Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git, for the `git restore` command that puts a file back after you change it.
 
 ## Start
 
@@ -52,7 +52,7 @@ What changed recently in V       0 of 1                        0 of 1
 All questions                    6 of 8                        7 of 8
 ```
 
-Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file has the word "expiry", and the files with "quote" most often are not the one with the rule. With the glossary's code terms added, the file with the rule, `src/quoting/freshness.ts`, comes third, behind two that use it. Q08 misses either way, and should: what changed recently is answered by the repository's history, and the search covers only the files. The benchmark keeps the question so that the gap stays visible.
+Read it by type, not by the total. Q01, "Where is a quote's expiry worked out?", misses as worded: no file has the word "expiry", and the files with "quote" most often are not the one with the rule. With the glossary's code terms added, the file with the rule, `src/quoting/freshness.ts`, comes third, behind `src/quoting/accept.ts`, which imports from it, and the decision record that states the rule. Q08 misses either way, and should: what changed recently is answered by the repository's history, and the search covers only the files. The benchmark keeps the question so that the gap stays visible.
 
 ## Make the bad change
 

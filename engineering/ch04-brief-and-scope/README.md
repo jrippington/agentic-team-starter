@@ -17,7 +17,7 @@ A task brief whose scope is written as paths, and a short program that compares 
 
 ## What you need
 
-Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git for the undo.
+Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git, for the `git restore` command that puts a file back after you change it.
 
 ## Start
 

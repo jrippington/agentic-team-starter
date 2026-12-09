@@ -1,8 +1,8 @@
-// Shows that every check can fail. For each planted change in planted/, it
-// copies the project to a temporary folder, applies the change there (after
-// its rule.patch, if it has one, committed as the base), runs the
-// verification command, and compares the checks that failed with the one the
-// change is planted to fail. The project itself is never changed.
+// Shows that each check with a planted change can fail. For each planted
+// change in planted/, it copies the project to a temporary folder, applies the
+// change there (after its rule.patch, if it has one, committed as the base),
+// runs the verification command, and compares the checks that failed with the
+// one the change is planted to fail. The project itself is never changed.
 //
 // Usage: npm run prove [-- <name> ...]
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -45,12 +45,26 @@ for (const name of names) {
     git(copy, 'init', '-q', '-b', 'main');
     git(copy, 'add', '-A');
     git(copy, 'commit', '-q', '-m', 'base');
-    if (existsSync(join(folder, 'rule.patch'))) {
-      git(copy, 'apply', join(folder, 'rule.patch'));
-      git(copy, 'add', '-A');
-      git(copy, 'commit', '-q', '-m', 'rule');
+    // A planted change no longer applies once the lines around it in the project have changed.
+    let applies = true;
+    try {
+      if (existsSync(join(folder, 'rule.patch'))) {
+        git(copy, 'apply', join(folder, 'rule.patch'));
+        git(copy, 'add', '-A');
+        git(copy, 'commit', '-q', '-m', 'rule');
+      }
+      git(copy, 'apply', join(folder, 'change.patch'));
+    } catch {
+      applies = false;
     }
-    git(copy, 'apply', join(folder, 'change.patch'));
+    if (!applies) {
+      differs += 1;
+      console.log(`${name}: ${planted.change}`);
+      console.log(`  Planted to fail: ${planted.check}. The change does not apply to this project. Not as planted.`);
+      console.log(`  Update the patches in planted/${name}/ so that they apply to the project, and run npm run prove -- ${name} again.`);
+      console.log('');
+      continue;
+    }
     const report = join(copy, 'verify-report.json');
     const verify = spawnSync('npx', ['tsx', 'checks/verify.ts', '--json', report], {
       cwd: copy,

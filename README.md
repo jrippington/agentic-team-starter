@@ -73,7 +73,7 @@ For *Engineering the Agentic Team*, in `engineering/`, one folder for each. They
 - one example module, and the files that state each rule: the module map, the dependency allowlist, the secret scan's rules, a telemetry contract, budgets, protected paths, waivers, and the residual judgement register;
 - one verification command that runs every check, and a continuous integration workflow that runs it on every change;
 - a blank decision record and a blank rule card, each beside a filled one, a blank intent page, and an instruction file for coding agents;
-- one deliberately bad change for each check, and a command that shows each check failing on the bad change for it.
+- eight deliberately bad changes, one for each of its checks except the type check and the functional tests, and a command that shows each of those checks failing on the bad change for it.
 
 Its README describes how to start a project from it.
 
@@ -96,7 +96,7 @@ No exercise, example, or template uses the code of another, or builds on another
 
 ## Recorded runs
 
-Each folder keeps a record of each run described in its README, in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date, and the output. Your timings will differ, and so will anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was printed, and under which versions.
+Each folder keeps a record of each run described in its README, in `observed/RUNS.md`: the command, the tools and their versions, Node.js, the operating system, the date, and the output. Your timings will differ, as will the order of the test files in the output and anything random, such as a property-based test's seed. If your output differs in some other way, the recorded run shows what was printed, and under which versions.
 
 The workflow in `.github/workflows/exercises.yml` installs every folder and runs its command on each push to `main`, so that the starting state of each one is known to pass.
 

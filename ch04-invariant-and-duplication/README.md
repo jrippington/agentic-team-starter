@@ -17,7 +17,7 @@ Two checks on a small policy record. A property-based test enforces the premium 
 
 ## What you need
 
-Node.js 22 (22.12 or later) and npm.
+Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git, for the `git restore` command that puts a file back after you change it.
 
 ## Start
 
@@ -43,7 +43,7 @@ Using config from .jscpd.json
 No duplicates found.
 ```
 
-It then prints a table of what it analysed, ending `Found 0 clones.`
+It then prints a table of what it analysed, followed by `Found 0 clones.` and the check's running time.
 
 ## Make the first bad change: a bug in the adjustment arithmetic
 
@@ -84,7 +84,7 @@ Caused by: AssertionError: amount owed: expected '99.98' to be '99.99' // Object
 
 Read the counterexample in order: an unrounded premium of 100.0000; two adjustments, one of minus a penny and one of nothing; and no repeated deliveries. By the invariant, the policy owes 99.99. Policy records 99.98, because the code counted the first adjustment again in the second. `npm test` exits with status 1.
 
-Your seed will differ, and so may the details of the counterexample: plus a penny where this one has minus a penny, or the ids the other way round. Its shape will be the same, two adjustments with the first of one penny.
+Your seed will differ, and so will the counts that depend on it: how many cases fast-check ran before the failure, and how many times it shrank the failing case. The details of the counterexample may differ too: plus a penny where this one has minus a penny, or the ids the other way round. Its shape will be the same, two adjustments with the first of one penny.
 
 Undo the change with `git restore src/policy.ts`.
 
@@ -123,7 +123,7 @@ Clone found (typescript)
    money.ts [39:30 - 45:23]
 ```
 
-The table that follows counts one clone, and the last lines are:
+In the output, the table after the clone report shows one clone, and the line after the table is:
 
 ```text
 Found 1 clones.

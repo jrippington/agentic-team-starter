@@ -1,8 +1,8 @@
 # A template for a new system
 
-*Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that each check can fail.
+*Architecture for the Agentic Team*, Chapter 13, and Chapter 10 for showing that a check can fail.
 
-A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow, and one deliberately bad change for each check, to show that the check can fail.
+A small TypeScript project to copy when you start a new system, with its architectural rules checked from the first change. It has one example module, the files that state each rule, a check for each rule, one verification command that runs them all, a continuous integration workflow, and eight deliberately bad changes, one for each check except the type check and the functional tests, to show that each of those checks can fail.
 
 Unlike the exercises in this repository, this folder is not about one rule. Copy it, replace the example module with your own, and write your system in it.
 
@@ -20,15 +20,20 @@ Unlike the exercises in this repository, this folder is not about one rule. Copy
 | `.secretlintrc.json` | The secret scan's rules |
 | `checks/telemetry-contract.json` | Each event type, its permitted fields, which fields identify a person, and how long its events are kept: one event type |
 | `checks/budgets.json` | How many counted calls each path may make: empty |
-| `checks/protected-paths.json` | The files that decide whether a change passes |
+| `checks/protected-paths.json` | The files used to judge whether a change passes, and the scripts in `package.json` that run the checks |
 | `checks/waivers.json` | Recorded, expiring exceptions to a rule: none |
 | `checks/residual-judgement-register.json` | What no check covers, who reviews it, and when |
 | `checks/verify.ts` | The verification command |
+| `checks/dependency-policy.ts`, `checks/protected-paths.ts`, `checks/waivers.ts`, `checks/register.ts` | The code of the dependency-allowlist, protected-paths, waivers-expire, and residual-judgement-register checks, run by `verify.ts` |
+| `checks/root.ts` | The path of the project's folder, used by the other check files |
 | `checks/prove.ts` | Applies each planted change to a copy and shows which check it fails |
 | `planted/` | Eight planted bad changes, each with the check that should fail it |
 | `decisions/` | Decision records: `blank.md` to copy, and `0001-modules-and-allowed-dependencies.md`, filled |
 | `rule-cards/` | Rule cards: `blank.md` to copy, and `module-boundaries.md`, filled |
 | `intent-page.md` | A blank intent page, with the eight steps |
+| `package.json` | The list of the project's packages, and its scripts: `verify`, `prove`, and `test`, which runs the functional tests |
+| `tsconfig.json` | TypeScript's strict settings |
+| `vitest.config.ts` | The test runner's settings, which define two sets of tests: the functional tests, and the tests that are checks |
 | `AGENTS.md` | Instructions for coding agents working in the project |
 | `.github/workflows/verify.yml` | Continuous integration: every check on every change |
 | `observed/RUNS.md` | The runs this README describes, as recorded |
@@ -74,7 +79,7 @@ A check that fails prints `FAIL`, its name, and what it found, and `npm run veri
 | `no-secrets` | No credential in the code, the tests, the checks, or the records | `.secretlintrc.json` |
 | `performance-budgets` | Each path makes no more counted calls than its budget | `checks/budgets.json` |
 | `telemetry-contract` | Every event is of a listed type and has its required fields and no field outside its list; every type states how long its events are kept, and every field whether it identifies a person | `checks/telemetry-contract.json` |
-| `protected-paths` | A change to a protected path is not in the same change as code under `src/` | `checks/protected-paths.json` |
+| `protected-paths` | Any change to a protected path, or to a protected script in `package.json`, is not in the same change as code under `src/` | `checks/protected-paths.json` |
 | `waivers-expire` | Every waiver has its rule, exception, owner, and expiry, and none has expired | `checks/waivers.json` |
 | `residual-judgement-register` | Every entry states what is not checked, why, who reviews it, in which review, and when | `checks/residual-judgement-register.json` |
 
@@ -82,13 +87,13 @@ The protected-paths check compares the change with its base: the commit in the e
 
 ## See each check fail
 
-A check that has never failed may not be able to. `planted/` holds one bad change for each check. Each passes the type check and the functional tests, and should fail its own check and no other.
+A check may be written so that it never fails. To find out whether it can fail, apply a bad change and see whether the check rejects it. `planted/` holds one bad change for each check except `typecheck` and `tests`. Each passes those two checks, and should fail its own check and no other.
 
 ```sh
 npm run prove
 ```
 
-For each planted change, `npm run prove` copies the project to a temporary folder, makes it a Git repository, applies the change there, runs `npm run verify`, and prints what failed. It never changes your project. `npm run prove -- reach-in` runs one.
+For each planted change, `npm run prove` copies the project to a temporary folder, makes the copy a Git repository, applies the change there, runs the verification command, and prints what failed. It never changes your project. `npm run prove -- reach-in` does the same for one planted change. If a planted change no longer applies to the project, `npm run prove` prints `Not as planted.` and the folder to update.
 
 | Planted change | The change | The check it fails |
 |---|---|---|
@@ -115,24 +120,30 @@ name-in-event: The contact.added event carries the contact's name as well as its
 
 ## Start a project from it
 
-1. Copy this folder to where the new project will live, and make that folder a Git repository:
+1. Copy this folder to a new folder beside the repository, and make the copy a Git repository. From this folder, run:
 
    ```sh
+   cd ..
    cp -R new-system-template ../my-system
    cd ../my-system
    git init
    ```
 
 2. Run `npm install`, then `npm run verify` and `npm run prove`. Every check passes, and every planted change fails its check.
-3. Commit, so that the protected-paths check has a base to compare each later change with.
-4. Write the intent page, `intent-page.md`, for the system to be built.
-5. Replace the example module with your first one. Rename `src/contacts/`, its line in `checks/module-map.json`, its event type in `checks/telemetry-contract.json`, its path in `test/checks/performance-budgets.test.ts`, and the code run by the telemetry test in `test/checks/telemetry-contract.test.ts`. Update the planted changes that mention the module, and run `npm run prove` to see that each still fails its check. These are rule changes: make them in a change of their own, before the code that depends on them.
-6. Replace the secret scan's example pattern in `.secretlintrc.json` with the formats of your own credentials.
-7. Change the package name in `package.json`. The template's own files are under the MIT licence in `LICENSE`: keep that notice with them, and add your own licence for your own code.
+3. Write the intent page, `intent-page.md`, for the system to be built.
+4. Replace the example module, `contacts`, with your first one, and give its new name in each of these places:
+   - its folder, `src/contacts/`, and its test, `test/contacts.test.ts`;
+   - its line in `checks/module-map.json`, so that the module-boundaries check allows the new module;
+   - its event type, `contact.added`, in `checks/telemetry-contract.json`, so that the telemetry-contract check accepts the new module's events;
+   - `test/checks/telemetry-contract.test.ts` and `test/checks/performance-budgets.test.ts`, which import the module and call it;
+   - the planted changes that change the module's files, six of the eight, in their `change.patch`, `rule.patch`, and `planted.json` files, so that each still applies to the project.
+5. Replace the secret scan's example pattern in `.secretlintrc.json` with patterns for the formats of your own credentials. Then, in `planted/credential-in-code/change.patch`, replace the stand-in key with a made-up key in one of your formats, so that the planted change still fails the scan.
+6. Change the package name in `package.json`, and run `npm install`, which writes the name into `package-lock.json` too. The template's own files are under the MIT licence in `LICENSE`: keep that notice with them, and add your own licence for your own code.
+7. Run `npm run verify` and `npm run prove` again: every check passes, and every planted change still fails its check. Then commit. In steps 4 to 6 you change rules and code together. After the first commit, the protected-paths check compares each change with the last commit and refuses such a change; before it, there is nothing to compare with, so the checks pass. From this commit on, make each rule change in a change of its own.
 
 From then on, for each new rule: state it in a file under `checks/`, write a check that runs in `npm run verify`, add a planted change to `planted/` that fails the check, write its rule card, with its "Last seen red" date, and its decision record, and add to the register what the check cannot see. A test in `test/checks/` is reported by `npm run verify` under its file name, with no other change.
 
-If the code already breaks the module-boundaries rule when you switch it on, list the violations in `checks/existing-violations.json` with `npx depcruise src --config checks/dependency-rules.cjs --output-type baseline --output-to checks/existing-violations.json`, and remove each line in the change that fixes it. The list may only shrink.
+If the code already breaks the module-boundaries rule when you switch it on, list the violations in `checks/existing-violations.json` with `npx depcruise src --config checks/dependency-rules.cjs --output-type baseline --output-to checks/existing-violations.json`, and remove each entry in the change that fixes its violation. The list may only shrink.
 
 ## What the checks miss
 

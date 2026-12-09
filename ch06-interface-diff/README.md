@@ -18,7 +18,7 @@ The two versions of the published schema are the snapshot, which is the last rel
 
 ## What you need
 
-Node.js 22 (22.12 or later) and npm.
+Node.js 22 (22.12 or later) and npm, with network access to the npm registry, and Git, for the `git restore` command that puts a file back after you change it.
 
 ## Start
 
